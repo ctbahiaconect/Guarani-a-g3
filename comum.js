@@ -68,3 +68,28 @@ addEventListener("keydown", (evento) => {
 });
 
 $("#ano").textContent = new Date().getFullYear();
+
+// ===== TEMA CLARO / ESCURO =====
+const botaoTema = $("#themeToggle");
+const temaSalvo = localStorage.getItem("tema");
+const temaSistema = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+function aplicarTema(tema) {
+  document.documentElement.dataset.theme = tema;
+  if (!botaoTema) return;
+
+  const modoEscuro = tema === "dark";
+  botaoTema.setAttribute("aria-pressed", String(modoEscuro));
+  botaoTema.setAttribute("aria-label", modoEscuro ? "Alternar modo claro" : "Alternar modo escuro");
+  botaoTema.querySelector(".theme-icon").textContent = modoEscuro ? "☀" : "☾";
+}
+
+aplicarTema(temaSalvo || temaSistema);
+
+if (botaoTema) {
+  botaoTema.addEventListener("click", () => {
+    const novoTema = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    aplicarTema(novoTema);
+    localStorage.setItem("tema", novoTema);
+  });
+}
