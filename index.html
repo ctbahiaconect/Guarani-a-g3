@@ -1,226 +1,611 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roxo Web | Criação e venda de sites</title>
-  <meta name="description" content="Desenvolvimento e venda de sites profissionais, responsivos e rápidos.">
+  <title>SUPsite | Criação e venda de sites profissionais</title>
+  <meta name="description" content="Desenvolvimento e venda de sites profissionais, responsivos e rápidos: landing pages, sites de empresa, lojas virtuais, aplicativos e sistemas de gestão.">
+  <meta name="theme-color" content="#08060f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="professional.css">
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      try {
+        var salvo = localStorage.getItem("tema");
+        var sistema = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        raiz.dataset.theme = salvo || sistema;
+      } catch (e) { raiz.dataset.theme = "light"; }
+      if ("IntersectionObserver" in window) raiz.classList.add("js");
+    })();
+  </script>
 </head>
 <body>
-  <div class="progresso" id="progresso"></div>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-seta-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-seta-cima" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h2.3l2.3 11.1a1.7 1.7 0 0 0 1.7 1.4h8.6a1.7 1.7 0 0 0 1.6-1.2l1.6-6.8H6"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V5.5A1.5 1.5 0 0 1 5.5 4h6A1.5 1.5 0 0 1 13 5.5V21"/><path d="M13 10h5.5A1.5 1.5 0 0 1 20 11.5V21M2.5 21h19M7.5 8h2M7.5 12h2M7.5 16h2M16 14h1M16 17.5h1"/></symbol>
+    <symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01M7 13h10M7 16.5h6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-tablet" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.6"/><path d="M10.5 18.5h3"/></symbol>
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.8"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.8"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.8"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8.5 12 4 3 8.5v7L12 20l9-4.5v-7Z"/><path d="M3 8.5 12 13l9-4.5M12 13v7"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.2a3.2 3.2 0 0 1 0 5.6M18 14.5a5.6 5.6 0 0 1 3.5 5.5"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18a1 1 0 0 1 1 1v2"/><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M20.5 11.5h-4a2 2 0 0 0 0 4h4"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.3 8.7 8.7 0 0 1-3.8-.9L3.5 20l1.2-4.8A8.1 8.1 0 0 1 3.5 11.5 8.4 8.4 0 0 1 12 3.2a8.4 8.4 0 0 1 9 8.3Z"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-.9 2-1.8 0-1.6 1-2.2 2.4-2.2H18a3 3 0 0 0 3-3.2A9 9 0 0 0 12 3Z"/><circle cx="7.8" cy="11" r="1"/><circle cx="10.5" cy="7.5" r="1"/><circle cx="15" cy="8.5" r="1"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.5-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.5 4-2c1.1-1.6 0-5 0-5"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 3c-1.7 1-3 3.2-3 6v4h3m0-10v18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.3V16c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2v-4.7M21.5 9v5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8c-1.5-4-6-4-6-1.5S9.5 8 12 8Zm0 0c1.5-4 6-4 6-1.5S14.5 8 12 8Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L3 9M3 4v5h5M4 13a8 8 0 0 0 14.5 4.5L21 15M21 20v-5h-5"/></symbol>
+    <symbol id="i-trend" viewBox="0 0 24 24"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></symbol>
+    <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 3.5 2.5 20h19L12 3.5Z"/><path d="M12 10v4.5M12 17.5h.01"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5Z"/></symbol>
+    <symbol id="i-camadas" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M8 4 4 6.5 2.5 10l3 1.5L6 10v10h12V10l.5 1.5 3-1.5L20 6.5 16 4a4 4 0 0 1-8 0Z"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2.5" y="13.5" width="4.5" height="6.5" rx="1.6"/><rect x="17" y="13.5" width="4.5" height="6.5" rx="1.6"/></symbol>
+  </svg>
+
+  <div class="progresso" id="progresso" aria-hidden="true"></div>
 
   <header class="topo" id="topo">
     <div class="container barra">
-      <a href="index.html" class="logo">
-        <img src="img/logo.png" alt="Roxo Web" class="logo-img">
+      <a href="index.html" class="logo" aria-label="SUPsite — página inicial">
+        <img class="logo-img" src="img/logo.png" alt="" width="44" height="44">
+        <span class="logo-nome" aria-hidden="true">SUP<em>site</em></span>
       </a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar modo escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span></button>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="menu" class="menu">
+      <nav id="menu" class="menu" aria-label="Navegação principal">
         <a href="index.html" class="atual" aria-current="page">Sites</a>
         <a href="aplicativos.html">Aplicativos</a>
         <a href="gestao.html">Gestão</a>
-        <a href="index.html#planos">Planos</a>
-        <a href="index.html#duvidas">Dúvidas</a>
-        <a href="index.html#contato" class="btn btn-claro">Pedir orçamento</a>
+        <a href="#planos">Planos</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#contato" class="btn btn-primario btn-sm menu-cta">Pedir orçamento <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </nav>
+      <div class="topo-acoes">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+          <svg class="ico ico-lua" aria-hidden="true"><use href="#i-lua"/></svg>
+          <svg class="ico ico-sol" aria-hidden="true"><use href="#i-sol"/></svg>
+        </button>
+        <a href="#contato" class="btn btn-primario btn-sm topo-cta">Pedir orçamento</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="conteudo">
     <section class="hero" id="inicio">
-      <div class="bolha b1"></div><div class="bolha b2"></div>
+      <div class="hero-brilho" aria-hidden="true"></div>
       <div class="container hero-grid">
-        <div class="revelar">
-          <p class="selo">Desenvolvimento web sob medida</p>
-          <h1>Seu negócio merece um site <span class="digitando" id="digitando">profissional</span></h1>
-          <p class="sub">Criamos e vendemos sites bonitos, rápidos e fáceis de usar, que funcionam no celular, no tablet e no computador.</p>
-          <div class="acoes">
-            <a href="#simulador" class="btn btn-claro">Montar meu site</a>
-            <a href="#planos" class="btn btn-borda">Ver planos</a>
+        <div class="hero-copy">
+          <p class="selo revelar"><span class="selo-ponto" aria-hidden="true"></span> Criação de sites, apps e sistemas</p>
+          <h1 class="revelar" style="--d:.06s">Seu negócio merece um site <span class="grad-text digitando-wrap"><span id="digitando">profissional</span><span class="caret" aria-hidden="true"></span></span></h1>
+          <p class="sub revelar" style="--d:.12s">Criamos e vendemos sites bonitos, rápidos e fáceis de usar, que funcionam no celular, no tablet e no computador.</p>
+          <div class="acoes revelar" style="--d:.18s">
+            <a href="#simulador" class="btn btn-primario btn-lg">Montar meu site <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+            <a href="#planos" class="btn btn-fantasma btn-lg"><svg class="ico" aria-hidden="true"><use href="#i-camadas"/></svg> Ver planos</a>
           </div>
+          <ul class="hero-perks revelar" style="--d:.24s">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Design exclusivo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 100% responsivo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Contato direto no WhatsApp</li>
+          </ul>
         </div>
 
-        <div class="celular revelar" aria-hidden="true">
-          <div class="cel-topo">
-              <a href="index.html" class="logo">
-              <img src="img/logo.png" alt="Roxo Web" class="logo-img">
-              </a>
-            <p>Olá, futuro cliente</p>
-          </div>
-          <div class="cel-corpo">
-            <small>Seu projeto</small>
-            <strong>Site em andamento</strong>
-            <div class="barra-carga"><i></i></div>
-            <div class="mini-atalhos">
-              <span>01<em>Estratégia</em></span><span>02<em>Design</em></span><span>03<em>Lançamento</em></span>
+        <div class="hero-visual revelar" style="--d:.14s" aria-hidden="true">
+          <div class="mock-janela">
+            <div class="mock-barra">
+              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+              <span class="mock-url"><svg class="ico"><use href="#i-lock"/></svg> seunegocio.com.br</span>
             </div>
-            <div class="mini-card">Layout <b>responsivo</b> incluído</div>
-            <div class="mini-card">Botão de <b>WhatsApp</b> para vender</div>
+            <div class="mock-site">
+              <div class="mock-nav">
+                <span class="mock-marca"><i></i> SeuNegócio</span>
+                <span class="mock-links"><i></i><i></i><i></i></span>
+                <span class="mock-botao">Começar</span>
+              </div>
+              <div class="mock-hero">
+                <div class="mock-texto">
+                  <span class="mock-tag">Novo</span>
+                  <strong>Sua marca em destaque na internet</strong>
+                  <i class="mock-linha"></i><i class="mock-linha curta"></i>
+                  <span class="mock-botoes"><b>Saiba mais</b><em>Ver serviços</em></span>
+                </div>
+                <div class="mock-arte">
+                  <span class="mock-arte-circulo"></span>
+                  <span class="mock-arte-card"><i></i><b></b></span>
+                  <span class="mock-arte-card c2"><i></i><b></b></span>
+                </div>
+              </div>
+              <div class="mock-produtos">
+                <span><i></i><b></b></span><span><i></i><b></b></span><span><i></i><b></b></span>
+              </div>
+            </div>
+          </div>
+          <div class="mock-celular">
+            <div class="mock-celular-topo"><i></i><span>SeuNegócio</span></div>
+            <div class="mock-celular-corpo">
+              <strong>Sua marca em destaque</strong>
+              <span class="mock-linha"></span><span class="mock-linha curta"></span>
+              <span class="mock-botao">Saiba mais</span>
+              <div class="mock-celular-cards"><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="flutuante flutuante-1">
+            <span class="flutuante-ico"><svg class="ico"><use href="#i-phone"/></svg></span>
+            <div><small>Responsivo</small><b>Celular, tablet e PC</b></div>
+          </div>
+          <div class="flutuante flutuante-2">
+            <span class="flutuante-ico verde"><svg class="ico ico-solido"><use href="#i-whatsapp"/></svg></span>
+            <div><small>Vendas</small><b>Pedidos no WhatsApp</b></div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="container atalhos" aria-label="Atalhos">
-      <a href="#servicos" class="btn-button-1">
-      <img src="img/store.png" alt="Loja">
-      Loja virtual
-      </a>
-      <a href="#servicos" class="btn-button-1">
-      <img src="img/company.png" alt="Empresa">
-      Empresa
-      </a>
-      <a href="#servicos" class="btn-button-1">
-      <img src="img/landing.png" alt="Landing page">
-      Landing page
-      </a>
-      <a href="#servicos" class="btn-button-1">
-      <img src="img/maintenance.png" alt="Manutenção">
-      Manutenção
-      </a>
-      <a href="#contato" class="btn-button-1">
-      <img src="img/contact.png" alt="Contato">
-      Contato
-      </a>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-trilha">
+        <div class="marquee-grupo">
+          <span>Sites profissionais</span><span>Lojas virtuais</span><span>Landing pages</span><span>Aplicativos</span><span>Sistemas de gestão</span><span>Design responsivo</span>
+        </div>
+        <div class="marquee-grupo">
+          <span>Sites profissionais</span><span>Lojas virtuais</span><span>Landing pages</span><span>Aplicativos</span><span>Sistemas de gestão</span><span>Design responsivo</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="faixa-atalhos" aria-label="Atalhos">
+      <div class="container">
+        <div class="atalhos">
+          <a href="#simulador" class="atalho revelar" data-sim="loja">
+            <span class="atalho-ico"><img src="img/store.png" alt="" width="46" height="46"></span>
+            <span class="atalho-txt"><b>Loja virtual</b><small>Vender online</small></span>
+            <svg class="ico atalho-seta" aria-hidden="true"><use href="#i-seta-ne"/></svg>
+          </a>
+          <a href="#simulador" class="atalho revelar" data-sim="empresa" style="--d:.05s">
+            <span class="atalho-ico"><img src="img/company.png" alt="" width="46" height="46"></span>
+            <span class="atalho-txt"><b>Empresa</b><small>Site institucional</small></span>
+            <svg class="ico atalho-seta" aria-hidden="true"><use href="#i-seta-ne"/></svg>
+          </a>
+          <a href="#simulador" class="atalho revelar" data-sim="landing" style="--d:.1s">
+            <span class="atalho-ico"><img src="img/landing.png" alt="" width="46" height="46"></span>
+            <span class="atalho-txt"><b>Landing page</b><small>Página de vendas</small></span>
+            <svg class="ico atalho-seta" aria-hidden="true"><use href="#i-seta-ne"/></svg>
+          </a>
+          <a href="#contato" class="atalho revelar" data-assunto="Manutenção" style="--d:.15s">
+            <span class="atalho-ico"><img src="img/maintenance.png" alt="" width="46" height="46"></span>
+            <span class="atalho-txt"><b>Manutenção</b><small>Atualizar e cuidar</small></span>
+            <svg class="ico atalho-seta" aria-hidden="true"><use href="#i-seta-ne"/></svg>
+          </a>
+          <a href="#contato" class="atalho revelar" style="--d:.2s">
+            <span class="atalho-ico"><img src="img/contact.png" alt="" width="46" height="46"></span>
+            <span class="atalho-txt"><b>Contato</b><small>Falar com a equipe</small></span>
+            <svg class="ico atalho-seta" aria-hidden="true"><use href="#i-seta-ne"/></svg>
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="secao container" id="areas">
-      <div class="titulo revelar"><h2>Muito além de sites</h2><p>Escolha uma área para conhecer e testar.</p></div>
+      <div class="titulo centro revelar">
+        <span class="kicker">Soluções</span>
+        <h2>Muito além de sites</h2>
+        <p>Escolha uma área para conhecer e testar.</p>
+      </div>
       <div class="areas">
-        <a class="area revelar" href="#simulador"><span></span><h3>Sites</h3><p>Monte o seu no simulador.</p><b>Simular →</b></a>
-        <a class="area revelar" href="aplicativos.html"><span></span><h3>Aplicativos</h3><p>Navegue em um app de demonstração.</p><b>Conhecer →</b></a>
-        <a class="area revelar" href="gestao.html"><span></span><h3>Programas de gestão</h3><p>Lance vendas em um sistema de teste.</p><b>Testar →</b></a>
+        <a class="area revelar" href="#simulador">
+          <div class="area-arte" aria-hidden="true">
+            <span class="area-num">01</span>
+            <div class="arte-janela">
+              <div class="arte-barra"><i></i><i></i><i></i></div>
+              <div class="arte-hero"><b></b><em></em><em></em></div>
+            </div>
+            <span class="arte-tag"><svg class="ico"><use href="#i-bolt"/></svg> Rápido</span>
+          </div>
+          <div class="area-corpo">
+            <h3>Sites</h3>
+            <p>Monte o seu no simulador e veja a prévia e o valor mudarem na hora.</p>
+            <span class="area-link">Simular <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </div>
+        </a>
+        <a class="area revelar" href="aplicativos.html" style="--d:.08s">
+          <div class="area-arte arte-apps" aria-hidden="true">
+            <span class="area-num">02</span>
+            <div class="arte-cel">
+              <span class="arte-cel-topo"></span>
+              <i></i><i></i><i></i>
+              <span class="arte-cel-btn"></span>
+            </div>
+            <span class="arte-bolha b-a"><svg class="ico"><use href="#i-cart"/></svg></span>
+            <span class="arte-bolha b-b"><svg class="ico"><use href="#i-check"/></svg></span>
+          </div>
+          <div class="area-corpo">
+            <h3>Aplicativos</h3>
+            <p>Navegue por um app de demonstração e veja como o seu poderia funcionar.</p>
+            <span class="area-link">Conhecer <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </div>
+        </a>
+        <a class="area revelar" href="gestao.html" style="--d:.16s">
+          <div class="area-arte arte-gestao" aria-hidden="true">
+            <span class="area-num">03</span>
+            <div class="arte-dash">
+              <span class="arte-dash-lado"><i></i><i></i><i></i><i></i></span>
+              <span class="arte-dash-main">
+                <b></b>
+                <span class="arte-barras"><i style="--h:45%"></i><i style="--h:78%"></i><i style="--h:58%"></i><i style="--h:95%"></i></span>
+              </span>
+            </div>
+          </div>
+          <div class="area-corpo">
+            <h3>Programas de gestão</h3>
+            <p>Registre vendas em um sistema de teste e acompanhe o painel reagir.</p>
+            <span class="area-link">Testar <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></span>
+          </div>
+        </a>
       </div>
     </section>
 
     <section class="secao container" id="servicos">
-      <div class="titulo revelar">
+      <div class="titulo centro revelar">
+        <span class="kicker">Serviços</span>
         <h2>O que fazemos</h2>
         <p>Soluções para quem quer aparecer e vender na internet.</p>
       </div>
-      <div class="cards">
-        <article class="card revelar"><span class="ico">◫</span><h3>Loja virtual</h3><p>Catálogo, carrinho e pedido pelo WhatsApp para vender todos os dias.</p></article>
-        <article class="card revelar"><span class="ico">⌂</span><h3>Site institucional</h3><p>Apresente sua empresa, seus serviços e sua localização com clareza.</p></article>
-        <article class="card revelar"><span class="ico">▰</span><h3>Landing page</h3><p>Uma página focada em divulgar um produto e captar contatos.</p></article>
-        <article class="card revelar"><span class="ico">↻</span><h3>Manutenção</h3><p>Atualizações, correções e melhorias para o site não ficar parado.</p></article>
+      <div class="cards cards-3">
+        <article class="card revelar" data-glow>
+          <span class="card-num">01</span>
+          <span class="card-ico card-ico-img"><img src="img/store.png" alt="" width="52" height="52"></span>
+          <h3>Loja virtual</h3>
+          <p>Catálogo, carrinho e pedido pelo WhatsApp para vender todos os dias.</p>
+          <ul class="card-tags"><li>Catálogo</li><li>Carrinho</li><li>WhatsApp</li></ul>
+        </article>
+        <article class="card revelar" data-glow style="--d:.06s">
+          <span class="card-num">02</span>
+          <span class="card-ico card-ico-img"><img src="img/company.png" alt="" width="52" height="52"></span>
+          <h3>Site institucional</h3>
+          <p>Apresente sua empresa, seus serviços e sua localização com clareza.</p>
+          <ul class="card-tags"><li>Sobre</li><li>Serviços</li><li>Localização</li></ul>
+        </article>
+        <article class="card revelar" data-glow style="--d:.12s">
+          <span class="card-num">03</span>
+          <span class="card-ico card-ico-img"><img src="img/landing.png" alt="" width="52" height="52"></span>
+          <h3>Landing page</h3>
+          <p>Uma página focada em divulgar um produto e captar contatos.</p>
+          <ul class="card-tags"><li>Oferta</li><li>Captação</li><li>Contato</li></ul>
+        </article>
+        <article class="card revelar" data-glow>
+          <span class="card-num">04</span>
+          <span class="card-ico card-ico-img"><img src="img/maintenance.png" alt="" width="52" height="52"></span>
+          <h3>Manutenção</h3>
+          <p>Atualizações, correções e melhorias para o site não ficar parado.</p>
+          <ul class="card-tags"><li>Atualizações</li><li>Correções</li><li>Melhorias</li></ul>
+        </article>
+        <article class="card revelar" data-glow style="--d:.06s">
+          <span class="card-num">05</span>
+          <span class="card-ico card-ico-solido"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span>
+          <h3>Aplicativos</h3>
+          <p>Apps para pedidos, agendamentos e atendimento, com telas simples de usar.</p>
+          <ul class="card-tags"><li>Delivery</li><li>Agendamento</li><li>Atendimento</li></ul>
+        </article>
+        <article class="card revelar" data-glow style="--d:.12s">
+          <span class="card-num">06</span>
+          <span class="card-ico card-ico-solido"><svg class="ico" aria-hidden="true"><use href="#i-grid"/></svg></span>
+          <h3>Sistemas de gestão</h3>
+          <p>Controle vendas, estoque, clientes e financeiro em um só lugar.</p>
+          <ul class="card-tags"><li>Vendas</li><li>Estoque</li><li>Financeiro</li></ul>
+        </article>
       </div>
     </section>
 
     <section class="secao faixa" id="simulador">
       <div class="container">
-        <div class="titulo revelar">
-          <h2>Monte seu site</h2>
-          <p>Escolha as opções e veja o resultado mudar na hora.</p>
+        <div class="titulo centro revelar">
+          <span class="kicker">Simulador de orçamento</span>
+          <h2>Monte seu site em segundos</h2>
+          <p>Escolha as opções e veja a prévia e o valor mudarem na hora.</p>
         </div>
 
         <div class="sim-grid">
-          <div class="painel revelar">
-            <h3>1. Tipo de site</h3>
-            <div class="chips" id="tipos">
-              <button class="chip ativo" data-tipo="landing" data-preco="500">Landing page</button>
-              <button class="chip" data-tipo="empresa" data-preco="900">Empresa</button>
-              <button class="chip" data-tipo="loja" data-preco="1500">Loja virtual</button>
+          <div class="painel sim-painel revelar">
+            <div class="sim-grupo">
+              <h3 class="sim-titulo"><span>1</span> Tipo de site</h3>
+              <div class="chips" id="tipos" role="group" aria-label="Tipo de site">
+                <button type="button" class="chip ativo" data-tipo="landing" data-preco="500" aria-pressed="true">
+                  <svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg>
+                  <span><b>Landing page</b><small>1 página</small></span>
+                </button>
+                <button type="button" class="chip" data-tipo="empresa" data-preco="900" aria-pressed="false">
+                  <svg class="ico" aria-hidden="true"><use href="#i-building"/></svg>
+                  <span><b>Empresa</b><small>Institucional</small></span>
+                </button>
+                <button type="button" class="chip" data-tipo="loja" data-preco="1500" aria-pressed="false">
+                  <svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg>
+                  <span><b>Loja virtual</b><small>Vender online</small></span>
+                </button>
+              </div>
             </div>
 
-            <h3>2. Extras</h3>
-            <label class="opcao"><span>Botão de WhatsApp <small>+ R$ 50</small></span><input type="checkbox" data-extra="whats" data-preco="50"><i></i></label>
-            <label class="opcao"><span>Galeria de fotos <small>+ R$ 150</small></span><input type="checkbox" data-extra="galeria" data-preco="150"><i></i></label>
-            <label class="opcao"><span>Painel administrativo <small>+ R$ 600</small></span><input type="checkbox" data-extra="painel" data-preco="600"><i></i></label>
+            <div class="sim-grupo">
+              <h3 class="sim-titulo"><span>2</span> Extras</h3>
+              <label class="opcao">
+                <span class="opcao-txt"><b>Botão de WhatsApp</b><small>Contato rápido e direto</small></span>
+                <em class="opcao-preco">+ R$ 50</em>
+                <input type="checkbox" data-extra="whats" data-preco="50">
+                <i aria-hidden="true"></i>
+              </label>
+              <label class="opcao">
+                <span class="opcao-txt"><b>Galeria de fotos</b><small>Mostre produtos e ambiente</small></span>
+                <em class="opcao-preco">+ R$ 150</em>
+                <input type="checkbox" data-extra="galeria" data-preco="150">
+                <i aria-hidden="true"></i>
+              </label>
+              <label class="opcao">
+                <span class="opcao-txt"><b>Painel administrativo</b><small>Gerencie conteúdos e produtos</small></span>
+                <em class="opcao-preco">+ R$ 600</em>
+                <input type="checkbox" data-extra="painel" data-preco="600">
+                <i aria-hidden="true"></i>
+              </label>
+            </div>
 
-            <h3>3. Cor do seu site</h3>
-            <div class="cores" id="cores">
-              <button class="ativo" style="--c:#820ad1" data-cor="#820ad1" aria-label="Roxo"></button>
-              <button style="--c:#0a7cd1" data-cor="#0a7cd1" aria-label="Azul"></button>
-              <button style="--c:#0f9d58" data-cor="#0f9d58" aria-label="Verde"></button>
-              <button style="--c:#e0552b" data-cor="#e0552b" aria-label="Laranja"></button>
+            <div class="sim-grupo">
+              <h3 class="sim-titulo"><span>3</span> Cor do seu site</h3>
+              <div class="cores" id="cores" role="group" aria-label="Cor principal do site">
+                <button type="button" class="ativo" style="--c:#7c3aed" data-cor="#7c3aed" aria-label="Roxo" aria-pressed="true"></button>
+                <button type="button" style="--c:#2563eb" data-cor="#2563eb" aria-label="Azul" aria-pressed="false"></button>
+                <button type="button" style="--c:#059669" data-cor="#059669" aria-label="Verde" aria-pressed="false"></button>
+                <button type="button" style="--c:#ea580c" data-cor="#ea580c" aria-label="Laranja" aria-pressed="false"></button>
+              </div>
             </div>
 
             <div class="total">
-              <small>Estimativa</small>
-              <strong id="total" aria-live="polite">R$ 500</strong>
-              <a href="#contato" class="btn btn-roxo" id="usarSimulacao">Quero este site</a>
+              <div class="total-info">
+                <small>Estimativa inicial</small>
+                <strong id="total" aria-live="polite">R$ 500</strong>
+                <span id="resumoTotal">Landing page</span>
+              </div>
+              <a href="#contato" class="btn btn-primario" id="usarSimulacao">Quero este site <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
             </div>
+            <p class="sim-nota"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> Valor estimado. O orçamento final é combinado após entender o seu projeto.</p>
           </div>
 
-          <div class="visor revelar">
-            <div class="abas" id="abas">
-              <button data-tela="mobile">📱 Celular</button>
-              <button data-tela="tablet">📲 Tablet</button>
-              <button data-tela="desktop" class="ativo">💻 Computador</button>
-            </div>
-            <div class="palco">
-              <div class="tela desktop" id="tela">
-                <div class="t-barra"><i></i><i></i><i></i></div>
-                <div class="t-topo"><b>SuaMarca</b><span>☰</span></div>
-                <div class="t-banner"><h4 id="tTitulo">Seu produto em destaque</h4><span id="tBotao">Saiba mais</span></div>
-                <div class="t-conteudo" id="tConteudo"></div>
-                <div class="t-whats" id="tWhats" hidden>💬</div>
+          <div class="visor revelar" style="--d:.1s">
+            <div class="visor-topo">
+              <span class="visor-live"><span class="visor-ponto"></span> Prévia ao vivo</span>
+              <div class="abas" id="abas" role="group" aria-label="Tamanho da prévia">
+                <button type="button" data-tela="mobile" aria-label="Ver no celular" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>Celular</span></button>
+                <button type="button" data-tela="tablet" aria-label="Ver no tablet" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-tablet"/></svg><span>Tablet</span></button>
+                <button type="button" data-tela="desktop" class="ativo" aria-label="Ver no computador" aria-pressed="true"><svg class="ico" aria-hidden="true"><use href="#i-monitor"/></svg><span>Computador</span></button>
               </div>
             </div>
+            <div class="palco">
+              <div class="tela desktop" id="tela"></div>
+            </div>
+            <div class="visor-rodape"><span class="visor-ponto"></span> Prévia ilustrativa — o layout final é feito sob medida para o seu negócio.</div>
           </div>
         </div>
       </div>
     </section>
 
     <section class="secao container" id="processo">
-      <div class="titulo revelar">
+      <div class="titulo centro revelar">
+        <span class="kicker">Passo a passo</span>
         <h2>Como funciona</h2>
         <p>Toque em uma etapa para ver os detalhes.</p>
       </div>
-      <div class="etapas revelar" role="tablist">
-        <div class="linha"><i id="linha"></i></div>
-        <button class="etapa ativo" role="tab" aria-selected="true"><b>1</b>Conversa</button>
-        <button class="etapa" role="tab" aria-selected="false"><b>2</b>Design</button>
-        <button class="etapa" role="tab" aria-selected="false"><b>3</b>Código</button>
-        <button class="etapa" role="tab" aria-selected="false"><b>4</b>Publicação</button>
+      <div class="processo">
+        <div class="etapas revelar" role="tablist" aria-label="Etapas do projeto">
+          <div class="linha" aria-hidden="true"><i id="linha"></i></div>
+          <button type="button" class="etapa ativo" role="tab" id="etapa-0" aria-selected="true" aria-controls="detalhe"><b>1</b><span class="etapa-nome">Conversa</span></button>
+          <button type="button" class="etapa" role="tab" id="etapa-1" aria-selected="false" aria-controls="detalhe" tabindex="-1"><b>2</b><span class="etapa-nome">Design</span></button>
+          <button type="button" class="etapa" role="tab" id="etapa-2" aria-selected="false" aria-controls="detalhe" tabindex="-1"><b>3</b><span class="etapa-nome">Código</span></button>
+          <button type="button" class="etapa" role="tab" id="etapa-3" aria-selected="false" aria-controls="detalhe" tabindex="-1"><b>4</b><span class="etapa-nome">Publicação</span></button>
+        </div>
+        <div class="detalhe revelar" id="detalhe" role="tabpanel" aria-live="polite"></div>
       </div>
-      <div class="detalhe revelar" id="detalhe" aria-live="polite"></div>
     </section>
 
     <section class="secao container" id="planos">
-      <div class="titulo revelar">
-        <h2>Planos</h2>
+      <div class="titulo centro revelar">
+        <span class="kicker">Planos</span>
+        <h2>Escolha por onde começar</h2>
         <p>Valores iniciais. O preço final depende do projeto.</p>
       </div>
       <div class="planos">
-        <article class="plano revelar"><h3>Básico</h3><p class="preco">R$ 500</p><ul><li>1 página</li><li>Celular, tablet e computador</li><li>Formulário de contato</li></ul><a href="#contato" class="btn btn-borda escolher" data-plano="Básico">Escolher</a></article>
-        <article class="plano destaque revelar"><span class="etiqueta">Recomendado</span><h3>Profissional</h3><p class="preco">R$ 900</p><ul><li>Até 5 páginas</li><li>Animações</li><li>Botão de WhatsApp</li></ul><a href="#contato" class="btn btn-claro escolher" data-plano="Profissional">Escolher</a></article>
-        <article class="plano revelar"><h3>Loja</h3><p class="preco">R$ 1.500</p><ul><li>Catálogo de produtos</li><li>Carrinho de compras</li><li>Pedidos pelo WhatsApp</li></ul><a href="#contato" class="btn btn-borda escolher" data-plano="Loja">Escolher</a></article>
+        <article class="plano revelar">
+          <div class="plano-topo">
+            <span class="plano-ico"><svg class="ico" aria-hidden="true"><use href="#i-layout"/></svg></span>
+            <h3>Básico</h3>
+            <p class="plano-desc">Para quem precisa de uma presença simples e objetiva.</p>
+          </div>
+          <p class="preco"><small>a partir de</small><strong>R$ 500</strong></p>
+          <ul class="plano-lista">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> 1 página</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Funciona em celular, tablet e computador</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Formulário de contato</li>
+          </ul>
+          <a href="#contato" class="btn btn-fantasma escolher" data-plano="Básico">Escolher Básico <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </article>
+        <article class="plano destaque revelar" style="--d:.08s">
+          <span class="etiqueta"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg> Recomendado</span>
+          <div class="plano-topo">
+            <span class="plano-ico"><svg class="ico" aria-hidden="true"><use href="#i-rocket"/></svg></span>
+            <h3>Profissional</h3>
+            <p class="plano-desc">Para empresas que querem uma presença completa e animada.</p>
+          </div>
+          <p class="preco"><small>a partir de</small><strong>R$ 900</strong></p>
+          <ul class="plano-lista">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Até 5 páginas</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Animações</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Botão de WhatsApp</li>
+          </ul>
+          <a href="#contato" class="btn btn-primario escolher" data-plano="Profissional">Escolher Profissional <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </article>
+        <article class="plano revelar" style="--d:.16s">
+          <div class="plano-topo">
+            <span class="plano-ico"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg></span>
+            <h3>Loja</h3>
+            <p class="plano-desc">Para vender produtos online com pedidos organizados.</p>
+          </div>
+          <p class="preco"><small>a partir de</small><strong>R$ 1.500</strong></p>
+          <ul class="plano-lista">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Catálogo de produtos</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Carrinho de compras</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Pedidos pelo WhatsApp</li>
+          </ul>
+          <a href="#contato" class="btn btn-fantasma escolher" data-plano="Loja">Escolher Loja <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+        </article>
       </div>
+      <p class="planos-nota">Não sabe qual escolher? <a href="#simulador">Monte seu site no simulador</a> e veja uma estimativa.</p>
     </section>
 
     <section class="secao container estreito" id="duvidas">
-      <div class="titulo revelar"><h2>Dúvidas comuns</h2></div>
-      <details class="revelar"><summary>O site funciona no celular?</summary><p>Sim. O layout se adapta a celular, tablet e computador.</p></details>
-      <details class="revelar"><summary>Quanto tempo demora?</summary><p>Depende do tamanho do projeto. O prazo é combinado antes de começar.</p></details>
-      <details class="revelar"><summary>Domínio e hospedagem estão inclusos?</summary><p>São contratados à parte. Ajudamos você a escolher e configurar.</p></details>
+      <div class="titulo centro revelar">
+        <span class="kicker">FAQ</span>
+        <h2>Dúvidas comuns</h2>
+      </div>
+      <div class="faq">
+        <details class="revelar" name="faq" open>
+          <summary>O site funciona no celular? <span class="faq-ico" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-resposta"><p>Sim. O layout se adapta a celular, tablet e computador.</p></div>
+        </details>
+        <details class="revelar" name="faq" style="--d:.05s">
+          <summary>Quanto tempo demora? <span class="faq-ico" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-resposta"><p>Depende do tamanho do projeto. O prazo é combinado antes de começar.</p></div>
+        </details>
+        <details class="revelar" name="faq" style="--d:.1s">
+          <summary>Domínio e hospedagem estão inclusos? <span class="faq-ico" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-resposta"><p>São contratados à parte. Ajudamos você a escolher e configurar.</p></div>
+        </details>
+        <details class="revelar" name="faq" style="--d:.15s">
+          <summary>Já tenho domínio. Posso usar no site novo? <span class="faq-ico" aria-hidden="true"><svg class="ico"><use href="#i-plus"/></svg></span></summary>
+          <div class="faq-resposta"><p>Sim. Ajudamos a apontar o seu domínio para o novo site.</p></div>
+        </details>
+      </div>
     </section>
 
     <section class="secao faixa" id="contato">
-      <div class="container estreito">
-        <div class="titulo revelar">
+      <div class="container contato-grid">
+        <div class="contato-info revelar">
+          <span class="kicker">Contato</span>
           <h2>Vamos criar seu site?</h2>
-          <p>Preencha e envie sua mensagem pelo WhatsApp.</p>
+          <p>Conte sua ideia, preencha o formulário e envie a mensagem direto pelo WhatsApp. Respondemos com os próximos passos e uma proposta sob medida.</p>
+          <a class="whats-card" href="https://wa.me/71997070938" target="_blank" rel="noopener" data-whats="Olá! Vim pelo site da SUPsite e quero conversar sobre um projeto.">
+            <span class="whats-card-ico"><svg class="ico ico-solido" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+            <div><small>WhatsApp</small><b>(71) 9707-0938</b></div>
+            <svg class="ico" aria-hidden="true"><use href="#i-seta-ne"/></svg>
+          </a>
+          <ul class="contato-lista">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Orçamento sem compromisso</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Atendimento direto com quem desenvolve</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Do primeiro contato à publicação</li>
+          </ul>
         </div>
-        <form id="form" class="painel revelar">
-          <label>Seu nome<input name="nome" required autocomplete="name"></label>
-          <label>Tipo de projeto
-            <select name="tipo"><option>Landing page</option><option>Site de empresa</option><option>Loja virtual</option><option>Aplicativo</option><option>Programa de gestão</option><option>Manutenção</option></select>
-          </label>
-          <label>Mensagem<textarea name="msg" rows="4" required></textarea></label>
-          <button class="btn btn-roxo" type="submit">Enviar pelo WhatsApp</button>
+
+        <form id="form" class="form-card revelar" style="--d:.1s">
+          <div class="campo">
+            <label for="nome">Seu nome</label>
+            <input id="nome" name="nome" required autocomplete="name" placeholder="Como podemos te chamar?">
+          </div>
+          <div class="campo">
+            <label for="tipo">Tipo de projeto</label>
+            <div class="select-wrap">
+              <select id="tipo" name="tipo">
+                <option>Landing page</option>
+                <option>Site de empresa</option>
+                <option>Loja virtual</option>
+                <option>Aplicativo</option>
+                <option>Programa de gestão</option>
+                <option>Manutenção</option>
+              </select>
+              <svg class="ico" aria-hidden="true"><use href="#i-chevron"/></svg>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="msg">Mensagem</label>
+            <textarea id="msg" name="msg" rows="4" required placeholder="Conte um pouco sobre o seu negócio e o que você precisa..."></textarea>
+          </div>
+          <button class="btn btn-primario btn-lg btn-bloco" type="submit"><svg class="ico ico-solido" aria-hidden="true"><use href="#i-whatsapp"/></svg> Enviar pelo WhatsApp</button>
+          <p class="form-dica"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg> Você será direcionado ao WhatsApp com a mensagem pronta.</p>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer><p>© <span id="ano"></span> Roxo Web. Sites, aplicativos e programas de gestão.</p></footer>
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div class="rodape-marca">
+        <a href="index.html" class="logo" aria-label="SUPsite — página inicial">
+          <img class="logo-img" src="img/logo.png" alt="" width="44" height="44">
+          <span class="logo-nome" aria-hidden="true">SUP<em>site</em></span>
+        </a>
+        <p>Sites, aplicativos e programas de gestão feitos sob medida para o seu negócio.</p>
+        <a class="rodape-whats" href="https://wa.me/71997070938" target="_blank" rel="noopener" data-whats="Olá! Vim pelo site da SUPsite e quero saber mais.">
+          <svg class="ico ico-solido" aria-hidden="true"><use href="#i-whatsapp"/></svg> Falar no WhatsApp
+        </a>
+      </div>
+      <nav class="rodape-col" aria-label="Soluções">
+        <h4>Soluções</h4>
+        <a href="index.html#servicos">O que fazemos</a>
+        <a href="index.html#simulador">Simulador de orçamento</a>
+        <a href="aplicativos.html">Aplicativos</a>
+        <a href="gestao.html">Programas de gestão</a>
+      </nav>
+      <nav class="rodape-col" aria-label="Explorar">
+        <h4>Explorar</h4>
+        <a href="index.html#areas">Áreas</a>
+        <a href="index.html#processo">Como funciona</a>
+        <a href="index.html#planos">Planos</a>
+        <a href="index.html#duvidas">Dúvidas</a>
+      </nav>
+      <div class="rodape-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/71997070938" target="_blank" rel="noopener" data-whats="Olá! Vim pelo site da SUPsite e quero conversar sobre um projeto.">WhatsApp: (71) 9707-0938</a>
+        <a href="index.html#contato">Pedir orçamento</a>
+        <a href="index.html#simulador">Montar meu site</a>
+      </div>
+    </div>
+    <div class="container rodape-base">
+      <p>© <span id="ano"></span> SUPsite. Todos os direitos reservados.</p>
+      <a href="#inicio" class="rodape-topo">Voltar ao topo <svg class="ico" aria-hidden="true"><use href="#i-seta-cima"/></svg></a>
+    </div>
+  </footer>
+
+  <a class="whats-flutuante" href="https://wa.me/71997070938" target="_blank" rel="noopener" data-whats="Olá! Vim pelo site da SUPsite e quero conversar sobre um projeto." aria-label="Falar com a SUPsite pelo WhatsApp">
+    <svg class="ico ico-solido" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+
   <script src="comum.js"></script>
   <script src="script.js"></script>
 </body>

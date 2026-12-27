@@ -1,95 +1,168 @@
-// ===== CONFIGURAÇÃO: coloque aqui seu WhatsApp (55 + DDD + número) =====
-const WHATSAPP = "71997070938"; // exemplo de formato: "55DDDNUMERO", só dígitos
+/* =========================================================
+   SUPSITE — comportamento compartilhado por todas as páginas
+   ========================================================= */
+const WHATSAPP = "71997070938";
+window.WHATSAPP = WHATSAPP;
 
-// Funções usadas em todas as páginas
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => document.querySelectorAll(s);
-const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const reais = (n) => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const $ = (sel, ctx = document) => ctx.querySelector(sel);
+const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Animação ao rolar a página
-if ("IntersectionObserver" in window) {
-  document.documentElement.classList.add("js");
-  const observador = new IntersectionObserver((itens) => {
-    itens.forEach((item) => {
-      if (item.isIntersecting) {
-        item.target.classList.add("visivel");
-        observador.unobserve(item.target);
+/* Formata um número como moeda brasileira. Ex.: reais(1500) -> "R$ 1.500" */
+function reais(valor, comCentavos = false) {
+  const n = Number(valor) || 0;
+  return n.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+    minimumFractionDigits: comCentavos ? 2 : 0,
+    maximumFractionDigits: comCentavos ? 2 : 0
+  });
+}
+
+/* Link do WhatsApp com mensagem pronta */
+function linkWhatsApp(mensagem) {
+  return "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(mensagem || "Olá! Vim pelo site da SUPsite e quero conversar sobre um projeto.");
+}
+
+function iniciarComum() {
+  const raiz = document.documentElement;
+  const topo = $("#topo");
+  const menu = $("#menu");
+  const menuBtn = $("#menuBtn");
+  const themeToggle = $("#themeToggle");
+  const progresso = $("#progresso");
+  const metaTema = $('meta[name="theme-color"]');
+
+  /* ---------- Ano no rodapé ---------- */
+  $$("#ano").forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  /* ---------- Links de WhatsApp ---------- */
+  $$("[data-whats]").forEach((link) => {
+    link.href = linkWhatsApp(link.dataset.whats);
+  });
+
+  /* ---------- Animação de entrada ---------- */
+  const revelar = $$(".revelar");
+  if (semMovimento || !("IntersectionObserver" in window)) {
+    revelar.forEach((el) => el.classList.add("visivel"));
+  } else {
+    const observador = new IntersectionObserver((entradas, obs) => {
+      entradas.forEach((entrada) => {
+        if (entrada.isIntersecting) {
+          entrada.target.classList.add("visivel");
+          obs.unobserve(entrada.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -4% 0px" });
+    revelar.forEach((el) => observador.observe(el));
+  }
+
+  /* ---------- Tema claro / escuro ---------- */
+  function aplicarTema(tema) {
+    raiz.dataset.theme = tema;
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-pressed", String(tema === "dark"));
+      themeToggle.setAttribute("aria-label", tema === "dark" ? "Ativar tema claro" : "Ativar tema escuro");
+    }
+    if (metaTema) metaTema.setAttribute("content", tema === "dark" ? "#07060e" : "#f6f4fc");
+  }
+  aplicarTema(raiz.dataset.theme === "dark" ? "dark" : "light");
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const proximo = raiz.dataset.theme === "dark" ? "light" : "dark";
+      aplicarTema(proximo);
+      try { localStorage.setItem("tema", proximo); } catch (e) { /* navegação privada */ }
+    });
+  }
+
+  /* ---------- Menu mobile ---------- */
+  let menuAberto = false;
+  const ehDesktop = () => window.matchMedia("(min-width: 961px)").matches;
+
+  function definirMenuAberto(aberto) {
+    menuAberto = aberto;
+    if (menu) menu.classList.toggle("aberto", aberto);
+    if (menuBtn) {
+      menuBtn.classList.toggle("aberto", aberto);
+      menuBtn.setAttribute("aria-expanded", String(aberto));
+      menuBtn.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+    }
+    if (topo) {
+      topo.classList.toggle("menu-aberto", aberto);
+      if (aberto) topo.classList.remove("escondido");
+    }
+    raiz.classList.toggle("menu-travado", aberto);
+  }
+
+  if (menuBtn && menu) {
+    menuBtn.addEventListener("click", () => definirMenuAberto(!menuAberto));
+    menu.addEventListener("click", (ev) => {
+      if (ev.target.closest("a") && menuAberto) definirMenuAberto(false);
+    });
+    document.addEventListener("click", (ev) => {
+      if (menuAberto && topo && !topo.contains(ev.target)) definirMenuAberto(false);
+    });
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape" && menuAberto) {
+        definirMenuAberto(false);
+        menuBtn.focus();
       }
     });
-  }, { threshold: 0.1 });
-  $$(".revelar").forEach((el) => observador.observe(el));
-}
-
-// Barra de progresso, sombra e cabeçalho ao rolar
-let ultimaPosicaoScroll = scrollY;
-
-addEventListener("scroll", () => {
-  const posicaoAtual = scrollY;
-  const max = document.documentElement.scrollHeight - innerHeight;
-  const topo = $("#topo");
-
-  $("#progresso").style.width = (posicaoAtual / max) * 100 + "%";
-  topo.classList.toggle("rolou", posicaoAtual > 10);
-
-  if (posicaoAtual > ultimaPosicaoScroll && posicaoAtual > 70) {
-    topo.classList.add("escondido");
-  } else if (posicaoAtual < ultimaPosicaoScroll) {
-    topo.classList.remove("escondido");
+    window.addEventListener("resize", () => {
+      if (menuAberto && ehDesktop()) definirMenuAberto(false);
+    });
   }
 
-  ultimaPosicaoScroll = posicaoAtual;
-}, { passive: true });
+  /* ---------- Cabeçalho: progresso, vidro e esconder ao rolar ---------- */
+  let ultimoY = window.scrollY || 0;
+  let agendado = false;
 
-// ===== MENU MOBILE =====
-function definirMenuAberto(estaAberto) {
-  const menu = $("#menu");
-  const botao = $("#menuBtn");
-
-  menu.classList.toggle("aberto", estaAberto);
-  botao.classList.toggle("aberto", estaAberto);
-  botao.setAttribute("aria-expanded", String(estaAberto));
-  botao.setAttribute("aria-label", estaAberto ? "Fechar menu" : "Abrir menu");
-}
-
-$("#menuBtn").addEventListener("click", () => {
-  const estaAberto = $("#menu").classList.contains("aberto");
-  definirMenuAberto(!estaAberto);
-});
-
-$$("#menu a").forEach((link) => {
-  link.addEventListener("click", () => definirMenuAberto(false));
-});
-
-addEventListener("keydown", (evento) => {
-  if (evento.key === "Escape") {
-    definirMenuAberto(false);
+  function aoRolar() {
+    agendado = false;
+    const y = Math.max(0, window.scrollY || 0);
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    if (progresso) progresso.style.width = (max > 0 ? Math.min(100, (y / max) * 100) : 0) + "%";
+    if (!topo) return;
+    topo.classList.toggle("rolou", y > 10);
+    if (menuAberto) {
+      topo.classList.remove("escondido");
+    } else if (y > 420 && y > ultimoY + 3) {
+      topo.classList.add("escondido");
+    } else if (y < ultimoY - 3 || y < 160) {
+      topo.classList.remove("escondido");
+    }
+    ultimoY = y;
   }
-});
+  function pedirScroll() {
+    if (!agendado) {
+      agendado = true;
+      requestAnimationFrame(aoRolar);
+    }
+  }
+  window.addEventListener("scroll", pedirScroll, { passive: true });
+  window.addEventListener("resize", pedirScroll);
+  if (topo) topo.addEventListener("focusin", () => topo.classList.remove("escondido"));
+  aoRolar();
 
-$("#ano").textContent = new Date().getFullYear();
-
-// ===== TEMA CLARO / ESCURO =====
-const botaoTema = $("#themeToggle");
-const temaSalvo = localStorage.getItem("tema");
-const temaSistema = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-
-function aplicarTema(tema) {
-  document.documentElement.dataset.theme = tema;
-  if (!botaoTema) return;
-
-  const modoEscuro = tema === "dark";
-  botaoTema.setAttribute("aria-pressed", String(modoEscuro));
-  botaoTema.setAttribute("aria-label", modoEscuro ? "Alternar modo claro" : "Alternar modo escuro");
-  botaoTema.querySelector(".theme-icon").textContent = modoEscuro ? "☀" : "☾";
+  /* ---------- Brilho que segue o ponteiro nos cards ---------- */
+  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    $$("[data-glow]").forEach((card) => {
+      card.addEventListener("pointermove", (ev) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", ((ev.clientX - r.left) / r.width * 100).toFixed(1) + "%");
+        card.style.setProperty("--my", ((ev.clientY - r.top) / r.height * 100).toFixed(1) + "%");
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.setProperty("--mx", "50%");
+        card.style.setProperty("--my", "0%");
+      });
+    });
+  }
 }
 
-aplicarTema(temaSalvo || temaSistema);
-
-if (botaoTema) {
-  botaoTema.addEventListener("click", () => {
-    const novoTema = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-    aplicarTema(novoTema);
-    localStorage.setItem("tema", novoTema);
-  });
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarComum);
+} else {
+  iniciarComum();
 }

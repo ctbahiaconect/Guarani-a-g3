@@ -1,82 +1,289 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Roxo Web | Desenvolvimento de aplicativos</title>
-  <meta name="description" content="Desenvolvimento de aplicativos para celular.">
+  <title>SUPsite | Desenvolvimento de aplicativos</title>
+  <meta name="description" content="Desenvolvimento de aplicativos para celular: delivery, agendamento, escolas e fidelidade, com telas simples de usar e a cara da sua marca.">
+  <meta name="theme-color" content="#08060f">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="professional.css">
+  <script>
+    (function () {
+      var raiz = document.documentElement;
+      try {
+        var salvo = localStorage.getItem("tema");
+        var sistema = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        raiz.dataset.theme = salvo || sistema;
+      } catch (e) { raiz.dataset.theme = "light"; }
+      if ("IntersectionObserver" in window) raiz.classList.add("js");
+    })();
+  </script>
 </head>
 <body>
-  <div class="progresso" id="progresso"></div>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-seta-ne" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-seta-cima" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-lua" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11Z"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M6 3v7a2 2 0 0 0 4 0V3M8 3v18M17 3c-1.7 1-3 3.2-3 6v4h3m0-10v18"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></symbol>
+    <symbol id="i-cap" viewBox="0 0 24 24"><path d="m2.5 9 9.5-5 9.5 5-9.5 5-9.5-5Z"/><path d="M6.5 11.3V16c1.5 1.5 3.5 2.2 5.5 2.2s4-.7 5.5-2.2v-4.7M21.5 9v5"/></symbol>
+    <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13M12 8c-1.5-4-6-4-6-1.5S9.5 8 12 8Zm0 0c1.5-4 6-4 6-1.5S14.5 8 12 8Z"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8h13l-1 12.5h-11L5.5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9.5" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3.5h2.3l2.3 11.1a1.7 1.7 0 0 0 1.7 1.4h8.6a1.7 1.7 0 0 0 1.6-1.2l1.6-6.8H6"/></symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3h14v18l-2.3-1.5L14.3 21 12 19.5 9.7 21l-2.4-1.5L5 21V3Z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v6c0 4.5 3.2 7.7 7.5 9 4.3-1.3 7.5-4.5 7.5-9V6L12 3Z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  </svg>
+
+  <div class="progresso" id="progresso" aria-hidden="true"></div>
 
   <header class="topo" id="topo">
     <div class="container barra">
-        <a href="index.html" class="logo">
-        <img src="img/logo.png" alt="Roxo Web" class="logo-img">
-        </a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar modo escuro" aria-pressed="false"><span class="theme-icon" aria-hidden="true">☾</span></button>
-      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
-        <span></span><span></span><span></span>
-      </button>
-      <nav id="menu" class="menu">
+      <a href="index.html" class="logo" aria-label="SUPsite — página inicial">
+        <img class="logo-img" src="img/logo.png" alt="" width="44" height="44">
+        <span class="logo-nome" aria-hidden="true">SUP<em>site</em></span>
+      </a>
+      <nav id="menu" class="menu" aria-label="Navegação principal">
         <a href="index.html">Sites</a>
         <a href="aplicativos.html" class="atual" aria-current="page">Aplicativos</a>
         <a href="gestao.html">Gestão</a>
         <a href="index.html#planos">Planos</a>
         <a href="index.html#duvidas">Dúvidas</a>
-        <a href="index.html#contato" class="btn btn-claro">Pedir orçamento</a>
+        <a href="index.html#contato" class="btn btn-primario btn-sm menu-cta">Pedir orçamento <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
       </nav>
+      <div class="topo-acoes">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar modo escuro" aria-pressed="false">
+          <svg class="ico ico-lua" aria-hidden="true"><use href="#i-lua"/></svg>
+          <svg class="ico ico-sol" aria-hidden="true"><use href="#i-sol"/></svg>
+        </button>
+        <a href="index.html#contato" class="btn btn-primario btn-sm topo-cta">Pedir orçamento</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
-    <section class="hero pagina-hero">
-      <div class="bolha b1"></div><div class="bolha b2"></div>
-      <div class="container centro revelar">
-        <p class="selo">Desenvolvimento de aplicativos</p><h1>Seu negócio no bolso do cliente</h1><p class="sub">Aplicativos para pedidos, agendamentos e atendimento, com telas simples de usar.</p>
-        <a href="#demo" class="btn btn-claro">Testar demonstração</a>
-      </div>
-    </section>
-    <section class="secao container">
-      <div class="titulo revelar"><h2>Aplicativos que criamos</h2></div>
-      <div class="cards">
-        <article class="card revelar"><span class="ico">🍔</span><h3>Delivery</h3><p>Cardápio, carrinho e acompanhamento do pedido.</p></article>
-        <article class="card revelar"><span class="ico">📅</span><h3>Agendamento</h3><p>Horários para salões, clínicas e prestadores de serviço.</p></article>
-        <article class="card revelar"><span class="ico">🎓</span><h3>Escolas</h3><p>Avisos, atividades e calendário em um só lugar.</p></article>
-        <article class="card revelar"><span class="ico">🤝</span><h3>Fidelidade</h3><p>Pontos e cupons para o cliente voltar.</p></article>
-      </div>
-    </section>
-    <section class="secao faixa" id="demo">
-      <div class="container">
-        <div class="titulo revelar"><h2>Experimente o app</h2><p>Demonstração de uma lanchonete fictícia. Toque nos itens e nas abas.</p></div>
-        <div class="demo-app">
-          <ol class="passos revelar">
-            <li><b>1</b>Adicione lanches no cardápio</li>
-            <li><b>2</b>Confira o total no carrinho</li>
-            <li><b>3</b>Finalize e acompanhe o pedido</li>
-          </ol>
-          <div class="celular app revelar">
-            <div class="cel-topo">Lanche da Praça</div>
-            <div class="app-tela" id="appTela" aria-live="polite"></div>
-            <div class="app-abas">
-              <button data-aba="cardapio" class="ativo">🍔<small>Cardápio</small></button>
-              <button data-aba="carrinho">🛒<small>Carrinho <em id="qtd">0</em></small></button>
-              <button data-aba="pedido">🛵<small>Pedido</small></button>
+  <main id="conteudo">
+    <section class="hero pagina-hero" id="inicio">
+      <div class="hero-brilho" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="selo revelar"><span class="selo-ponto" aria-hidden="true"></span> Desenvolvimento de aplicativos</p>
+          <h1 class="revelar" style="--d:.06s">Seu negócio <span class="grad-text">no bolso do cliente</span></h1>
+          <p class="sub revelar" style="--d:.12s">Aplicativos para pedidos, agendamentos e atendimento, com telas simples de usar e a cara da sua marca.</p>
+          <div class="acoes revelar" style="--d:.18s">
+            <a href="#demo" class="btn btn-primario btn-lg">Testar demonstração <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+            <a href="index.html?assunto=Aplicativo#contato" class="btn btn-fantasma btn-lg">Pedir orçamento</a>
+          </div>
+          <ul class="hero-perks revelar" style="--d:.24s">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Visual moderno e intuitivo</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Pedidos e status em tempo real</li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> Integrado ao WhatsApp</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual visual-fone revelar" style="--d:.14s" aria-hidden="true">
+          <div class="mock-fone">
+            <div class="mock-fone-tela">
+              <div class="mock-fone-cab">
+                <div><small>Bom demais ter você aqui</small><b>Lanche da Praça</b></div>
+                <i><svg class="ico"><use href="#i-bag"/></svg></i>
+              </div>
+              <div class="mock-fone-busca"><svg class="ico"><use href="#i-search"/></svg> Buscar no cardápio...</div>
+              <div class="mock-fone-item">
+                <span>🍔</span>
+                <div><b>X-Burger</b><small>R$ 18,00</small></div>
+                <em class="mock-fone-add">+</em>
+              </div>
+              <div class="mock-fone-item">
+                <span>🍕</span>
+                <div><b>Pizza brotinho</b><small>R$ 22,00</small></div>
+                <em class="mock-fone-add">+</em>
+              </div>
+              <div class="mock-fone-item">
+                <span>🧃</span>
+                <div><b>Suco natural</b><small>R$ 8,00</small></div>
+                <em class="mock-fone-add">+</em>
+              </div>
+              <div class="mock-fone-nav">
+                <span class="ativo"><svg class="ico"><use href="#i-utensils"/></svg></span>
+                <span><svg class="ico"><use href="#i-search"/></svg></span>
+                <span><svg class="ico"><use href="#i-cart"/></svg></span>
+                <span><svg class="ico"><use href="#i-receipt"/></svg></span>
+              </div>
             </div>
+          </div>
+          <div class="flutuante flutuante-fone-1">
+            <span class="flutuante-ico"><svg class="ico"><use href="#i-bolt"/></svg></span>
+            <div><small>Pedido</small><b>Confirmado na hora</b></div>
+          </div>
+          <div class="flutuante flutuante-fone-2">
+            <span class="flutuante-ico verde"><svg class="ico"><use href="#i-check"/></svg></span>
+            <div><small>Entrega</small><b>Acompanhe em tempo real</b></div>
           </div>
         </div>
       </div>
     </section>
+
+    <section class="secao container" id="recursos">
+      <div class="titulo centro revelar">
+        <span class="kicker">O que dá para criar</span>
+        <h2>Aplicativos que criamos</h2>
+        <p>Do pedido ao pós-venda, cada app é pensado para resolver um problema real do seu negócio.</p>
+      </div>
+      <div class="cards cards-2">
+        <article class="card revelar" data-glow>
+          <span class="card-num">01</span>
+          <span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-utensils"/></svg></span>
+          <h3>Delivery</h3>
+          <p>Cardápio digital, carrinho e acompanhamento do pedido do recebimento até a entrega.</p>
+          <ul class="card-tags"><li>Cardápio</li><li>Carrinho</li><li>Status do pedido</li></ul>
+        </article>
+        <article class="card revelar" data-glow style="--d:.06s">
+          <span class="card-num">02</span>
+          <span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+          <h3>Agendamento</h3>
+          <p>Horários para salões, clínicas e prestadores de serviço, com confirmação e lembrete.</p>
+          <ul class="card-tags"><li>Horários</li><li>Lembretes</li><li>Confirmação</li></ul>
+        </article>
+        <article class="card revelar" data-glow style="--d:.12s">
+          <span class="card-num">03</span>
+          <span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-cap"/></svg></span>
+          <h3>Escolas</h3>
+          <p>Avisos, atividades e calendário em um só lugar para alunos, responsáveis e professores.</p>
+          <ul class="card-tags"><li>Avisos</li><li>Atividades</li><li>Calendário</li></ul>
+        </article>
+        <article class="card revelar" data-glow style="--d:.18s">
+          <span class="card-num">04</span>
+          <span class="card-ico"><svg class="ico" aria-hidden="true"><use href="#i-gift"/></svg></span>
+          <h3>Fidelidade</h3>
+          <p>Cartão digital com pontos e cupons para o cliente voltar sempre e indicar a sua marca.</p>
+          <ul class="card-tags"><li>Pontos</li><li>Cupons</li><li>Recompensas</li></ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="secao faixa" id="demo">
+      <div class="container">
+        <div class="titulo centro revelar">
+          <span class="kicker">Demonstração interativa</span>
+          <h2>Experimente o app</h2>
+          <p>Demonstração de uma lanchonete fictícia: a Lanche da Praça. Toque nos itens, ajuste o carrinho e acompanhe o pedido.</p>
+        </div>
+
+        <div class="demo-app">
+          <ol class="passos revelar" aria-label="Passo a passo da demonstração">
+            <li class="passo ativo">
+              <b>1</b>
+              <div><strong>Escolha seus lanches</strong><p>Toque no + para adicionar itens ao carrinho.</p></div>
+            </li>
+            <li class="passo">
+              <b>2</b>
+              <div><strong>Confira o carrinho</strong><p>Ajuste as quantidades e veja o total atualizar na hora.</p></div>
+            </li>
+            <li class="passo">
+              <b>3</b>
+              <div><strong>Finalize e acompanhe</strong><p>Envie o pedido e veja o status mudar até a entrega.</p></div>
+            </li>
+          </ol>
+
+          <div class="celular app revelar" style="--d:.1s">
+            <div class="app-cab">
+              <span class="app-logo" aria-hidden="true">🍔</span>
+              <div><b>Lanche da Praça</b><small>Lanches e bebidas • 25–35 min</small></div>
+              <span class="app-status" id="appStatus">Aberto agora</span>
+            </div>
+            <div class="app-tela" id="appTela" aria-live="polite"></div>
+            <div class="app-abas" role="group" aria-label="Seções do aplicativo">
+              <button type="button" data-aba="cardapio" class="ativo" aria-pressed="true">
+                <span class="aba-ico"><svg class="ico" aria-hidden="true"><use href="#i-utensils"/></svg></span>
+                <small>Cardápio</small>
+              </button>
+              <button type="button" data-aba="carrinho" aria-pressed="false">
+                <span class="aba-ico"><svg class="ico" aria-hidden="true"><use href="#i-cart"/></svg><em id="qtd">0</em></span>
+                <small>Carrinho</small>
+              </button>
+              <button type="button" data-aba="pedido" aria-pressed="false">
+                <span class="aba-ico"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span>
+                <small>Pedido</small>
+              </button>
+            </div>
+          </div>
+        </div>
+        <p class="demo-nota">Demonstração fictícia para você sentir a experiência. O seu aplicativo é desenvolvido sob medida, com a sua marca e as suas regras.</p>
+      </div>
+    </section>
+
     <section class="secao container">
-      <div class="chamada revelar"><h2>Tem uma ideia de aplicativo?</h2><p>Conte o que você precisa e receba um orçamento.</p>
-      <a class="btn btn-claro" href="index.html?assunto=Aplicativo#contato">Pedir orçamento</a></div>
+      <div class="chamada revelar">
+        <img class="chamada-arte" src="img/contact.png" alt="" width="148" height="148" aria-hidden="true">
+        <h2>Tem uma ideia de aplicativo?</h2>
+        <p>Conte o que você precisa e receba uma proposta com escopo, prazo e investimento — sem compromisso.</p>
+        <div class="acoes">
+          <a class="btn btn-claro btn-lg" href="index.html?assunto=Aplicativo#contato">Pedir orçamento <svg class="ico ico-seta" aria-hidden="true"><use href="#i-seta"/></svg></a>
+          <a class="btn btn-borda btn-lg" href="index.html#planos">Ver planos</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer><p>© <span id="ano"></span> Roxo Web. Sites, aplicativos e programas de gestão.</p></footer>
+  <footer class="rodape">
+    <div class="container rodape-grid">
+      <div class="rodape-marca">
+        <a href="index.html" class="logo" aria-label="SUPsite — página inicial">
+          <img class="logo-img" src="img/logo.png" alt="" width="44" height="44">
+          <span class="logo-nome" aria-hidden="true">SUP<em>site</em></span>
+        </a>
+        <p>Sites, aplicativos e programas de gestão feitos sob medida para o seu negócio.</p>
+        <a class="rodape-whats" href="https://wa.me/71997070938" target="_blank" rel="noopener" data-whats="Olá! Vim pelo site da SUPsite e quero saber mais.">
+          <svg class="ico ico-solido" aria-hidden="true"><use href="#i-whatsapp"/></svg> Falar no WhatsApp
+        </a>
+      </div>
+      <nav class="rodape-col" aria-label="Soluções">
+        <h4>Soluções</h4>
+        <a href="index.html#servicos">O que fazemos</a>
+        <a href="index.html#simulador">Simulador de orçamento</a>
+        <a href="aplicativos.html">Aplicativos</a>
+        <a href="gestao.html">Programas de gestão</a>
+      </nav>
+      <nav class="rodape-col" aria-label="Explorar">
+        <h4>Explorar</h4>
+        <a href="index.html#areas">Áreas</a>
+        <a href="index.html#processo">Como funciona</a>
+        <a href="index.html#planos">Planos</a>
+        <a href="index.html#duvidas">Dúvidas</a>
+      </nav>
+      <div class="rodape-col">
+        <h4>Contato</h4>
+        <a href="https://wa.me/71997070938" target="_blank" rel="noopener" data-whats="Olá! Vim pelo site da SUPsite e quero conversar sobre um projeto.">WhatsApp: (71) 9707-0938</a>
+        <a href="index.html?assunto=Aplicativo#contato">Pedir orçamento de app</a>
+        <a href="index.html#simulador">Montar meu site</a>
+      </div>
+    </div>
+    <div class="container rodape-base">
+      <p>© <span id="ano"></span> SUPsite. Todos os direitos reservados.</p>
+      <a href="#inicio" class="rodape-topo">Voltar ao topo <svg class="ico" aria-hidden="true"><use href="#i-seta-cima"/></svg></a>
+    </div>
+  </footer>
+
+  <a class="whats-flutuante" href="https://wa.me/71997070938" target="_blank" rel="noopener" data-whats="Olá! Vim pelo site da SUPsite e quero conversar sobre um aplicativo." aria-label="Falar com a SUPsite pelo WhatsApp">
+    <svg class="ico ico-solido" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+  </a>
+
   <script src="comum.js"></script>
   <script src="aplicativos.js"></script>
 </body>
