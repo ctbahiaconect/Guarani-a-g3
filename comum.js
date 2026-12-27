@@ -21,11 +21,24 @@ if ("IntersectionObserver" in window) {
   $$(".revelar").forEach((el) => observador.observe(el));
 }
 
-// Barra de progresso e sombra no topo
+// Barra de progresso, sombra e cabeçalho ao rolar
+let ultimaPosicaoScroll = scrollY;
+
 addEventListener("scroll", () => {
+  const posicaoAtual = scrollY;
   const max = document.documentElement.scrollHeight - innerHeight;
-  $("#progresso").style.width = (scrollY / max) * 100 + "%";
-  $("#topo").classList.toggle("rolou", scrollY > 10);
+  const topo = $("#topo");
+
+  $("#progresso").style.width = (posicaoAtual / max) * 100 + "%";
+  topo.classList.toggle("rolou", posicaoAtual > 10);
+
+  if (posicaoAtual > ultimaPosicaoScroll && posicaoAtual > 70) {
+    topo.classList.add("escondido");
+  } else if (posicaoAtual < ultimaPosicaoScroll) {
+    topo.classList.remove("escondido");
+  }
+
+  ultimaPosicaoScroll = posicaoAtual;
 }, { passive: true });
 
 // ===== MENU MOBILE =====
