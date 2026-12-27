@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roxo Web | Desenvolvimento de aplicativos</title>
+  <meta name="description" content="Desenvolvimento de aplicativos para celular.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="progresso" id="progresso"></div>
+
+  <header class="topo" id="topo">
+    <div class="container barra">
+        <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="Roxo Web" class="logo-img">
+        </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="menu">
+        <a href="index.html">Sites</a>
+        <a href="aplicativos.html" class="atual" aria-current="page">Aplicativos</a>
+        <a href="gestao.html">Gestão</a>
+        <a href="index.html#planos">Planos</a>
+        <a href="index.html#duvidas">Dúvidas</a>
+        <a href="index.html#contato" class="btn btn-claro">Pedir orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero pagina-hero">
+      <div class="bolha b1"></div><div class="bolha b2"></div>
+      <div class="container centro revelar">
+        <p class="selo">Desenvolvimento de aplicativos</p><h1>Seu negócio no bolso do cliente</h1><p class="sub">Aplicativos para pedidos, agendamentos e atendimento, com telas simples de usar.</p>
+        <a href="#demo" class="btn btn-claro">Testar demonstração</a>
+      </div>
+    </section>
+    <section class="secao container">
+      <div class="titulo revelar"><h2>Aplicativos que criamos</h2></div>
+      <div class="cards">
+        <article class="card revelar"><span class="ico">🍔</span><h3>Delivery</h3><p>Cardápio, carrinho e acompanhamento do pedido.</p></article>
+        <article class="card revelar"><span class="ico">📅</span><h3>Agendamento</h3><p>Horários para salões, clínicas e prestadores de serviço.</p></article>
+        <article class="card revelar"><span class="ico">🎓</span><h3>Escolas</h3><p>Avisos, atividades e calendário em um só lugar.</p></article>
+        <article class="card revelar"><span class="ico">🤝</span><h3>Fidelidade</h3><p>Pontos e cupons para o cliente voltar.</p></article>
+      </div>
+    </section>
+    <section class="secao faixa" id="demo">
+      <div class="container">
+        <div class="titulo revelar"><h2>Experimente o app</h2><p>Demonstração de uma lanchonete fictícia. Toque nos itens e nas abas.</p></div>
+        <div class="demo-app">
+          <ol class="passos revelar">
+            <li><b>1</b>Adicione lanches no cardápio</li>
+            <li><b>2</b>Confira o total no carrinho</li>
+            <li><b>3</b>Finalize e acompanhe o pedido</li>
+          </ol>
+          <div class="celular app revelar">
+            <div class="cel-topo">Lanche da Praça</div>
+            <div class="app-tela" id="appTela" aria-live="polite"></div>
+            <div class="app-abas">
+              <button data-aba="cardapio" class="ativo">🍔<small>Cardápio</small></button>
+              <button data-aba="carrinho">🛒<small>Carrinho <em id="qtd">0</em></small></button>
+              <button data-aba="pedido">🛵<small>Pedido</small></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="secao container">
+      <div class="chamada revelar"><h2>Tem uma ideia de aplicativo?</h2><p>Conte o que você precisa e receba um orçamento.</p>
+      <a class="btn btn-claro" href="index.html?assunto=Aplicativo#contato">Pedir orçamento</a></div>
+    </section>
+  </main>
+
+  <footer><p>© <span id="ano"></span> Roxo Web. Sites, aplicativos e programas de gestão.</p></footer>
+  <script src="comum.js"></script>
+  <script src="aplicativos.js"></script>
+</body>
+</html>

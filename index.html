@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roxo Web | Criação e venda de sites</title>
+  <meta name="description" content="Desenvolvimento e venda de sites profissionais, responsivos e rápidos.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="progresso" id="progresso"></div>
+
+  <header class="topo" id="topo">
+    <div class="container barra">
+      <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="Roxo Web" class="logo-img">
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="menu">
+        <a href="index.html" class="atual" aria-current="page">Sites</a>
+        <a href="aplicativos.html">Aplicativos</a>
+        <a href="gestao.html">Gestão</a>
+        <a href="index.html#planos">Planos</a>
+        <a href="index.html#duvidas">Dúvidas</a>
+        <a href="index.html#contato" class="btn btn-claro">Pedir orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="bolha b1"></div><div class="bolha b2"></div>
+      <div class="container hero-grid">
+        <div class="revelar">
+          <p class="selo">Desenvolvimento web sob medida</p>
+          <h1>Seu negócio merece um site <span class="digitando" id="digitando">profissional</span></h1>
+          <p class="sub">Criamos e vendemos sites bonitos, rápidos e fáceis de usar, que funcionam no celular, no tablet e no computador.</p>
+          <div class="acoes">
+            <a href="#simulador" class="btn btn-claro">Montar meu site</a>
+            <a href="#planos" class="btn btn-borda">Ver planos</a>
+          </div>
+        </div>
+
+        <div class="celular revelar" aria-hidden="true">
+          <div class="cel-topo">
+              <a href="index.html" class="logo">
+              <img src="img/logo.png" alt="Roxo Web" class="logo-img">
+              </a>
+            <p>Olá, futuro cliente</p>
+          </div>
+          <div class="cel-corpo">
+            <small>Seu projeto</small>
+            <strong>Site em andamento</strong>
+            <div class="barra-carga"><i></i></div>
+            <div class="mini-atalhos">
+              <span>🎨<em>Design</em></span><span>💻<em>Código</em></span><span>🚀<em>No ar</em></span>
+            </div>
+            <div class="mini-card">Layout <b>responsivo</b> incluído</div>
+            <div class="mini-card">Botão de <b>WhatsApp</b> para vender</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container atalhos" aria-label="Atalhos">
+      <a href="#servicos" class="btn-button-1">
+      <img src="img/store.png" alt="Loja">
+      Loja virtual
+      </a>
+      <a href="#servicos" class="btn-button-1">
+      <img src="img/company.png" alt="Enpresa">
+      Enpresa
+      </a>
+      <a href="#servicos" class="btn-button-1">
+      <img src="img/landing.png" alt="Landing page">
+      Landing page
+      </a>
+      <a href="#servicos" class="btn-button-1">
+      <img src="img/maintenance.png" alt="Manutenção">
+      Manutenção
+      </a>
+      <a href="#contato" class="btn-button-1">
+      <img src="img/contact.png" alt="Contato">
+      Contato
+      </a>
+    </section>
+
+    <section class="secao container" id="areas">
+      <div class="titulo revelar"><h2>Muito além de sites</h2><p>Escolha uma área para conhecer e testar.</p></div>
+      <div class="areas">
+        <a class="area revelar" href="#simulador"><span>🌐</span><h3>Sites</h3><p>Monte o seu no simulador.</p><b>Simular →</b></a>
+        <a class="area revelar" href="aplicativos.html"><span>📱</span><h3>Aplicativos</h3><p>Navegue em um app de demonstração.</p><b>Conhecer →</b></a>
+        <a class="area revelar" href="gestao.html"><span>📊</span><h3>Programas de gestão</h3><p>Lance vendas em um sistema de teste.</p><b>Testar →</b></a>
+      </div>
+    </section>
+
+    <section class="secao container" id="servicos">
+      <div class="titulo revelar">
+        <h2>O que fazemos</h2>
+        <p>Soluções para quem quer aparecer e vender na internet.</p>
+      </div>
+      <div class="cards">
+        <article class="card revelar"><span class="ico">🛒</span><h3>Loja virtual</h3><p>Catálogo, carrinho e pedido pelo WhatsApp para vender todos os dias.</p></article>
+        <article class="card revelar"><span class="ico">🏢</span><h3>Site institucional</h3><p>Apresente sua empresa, seus serviços e sua localização com clareza.</p></article>
+        <article class="card revelar"><span class="ico">📄</span><h3>Landing page</h3><p>Uma página focada em divulgar um produto e captar contatos.</p></article>
+        <article class="card revelar"><span class="ico">🛠️</span><h3>Manutenção</h3><p>Atualizações, correções e melhorias para o site não ficar parado.</p></article>
+      </div>
+    </section>
+
+    <section class="secao faixa" id="simulador">
+      <div class="container">
+        <div class="titulo revelar">
+          <h2>Monte seu site</h2>
+          <p>Escolha as opções e veja o resultado mudar na hora.</p>
+        </div>
+
+        <div class="sim-grid">
+          <div class="painel revelar">
+            <h3>1. Tipo de site</h3>
+            <div class="chips" id="tipos">
+              <button class="chip ativo" data-tipo="landing" data-preco="500">Landing page</button>
+              <button class="chip" data-tipo="empresa" data-preco="900">Empresa</button>
+              <button class="chip" data-tipo="loja" data-preco="1500">Loja virtual</button>
+            </div>
+
+            <h3>2. Extras</h3>
+            <label class="opcao"><span>Botão de WhatsApp <small>+ R$ 50</small></span><input type="checkbox" data-extra="whats" data-preco="50"><i></i></label>
+            <label class="opcao"><span>Galeria de fotos <small>+ R$ 150</small></span><input type="checkbox" data-extra="galeria" data-preco="150"><i></i></label>
+            <label class="opcao"><span>Painel administrativo <small>+ R$ 600</small></span><input type="checkbox" data-extra="painel" data-preco="600"><i></i></label>
+
+            <h3>3. Cor do seu site</h3>
+            <div class="cores" id="cores">
+              <button class="ativo" style="--c:#820ad1" data-cor="#820ad1" aria-label="Roxo"></button>
+              <button style="--c:#0a7cd1" data-cor="#0a7cd1" aria-label="Azul"></button>
+              <button style="--c:#0f9d58" data-cor="#0f9d58" aria-label="Verde"></button>
+              <button style="--c:#e0552b" data-cor="#e0552b" aria-label="Laranja"></button>
+            </div>
+
+            <div class="total">
+              <small>Estimativa</small>
+              <strong id="total" aria-live="polite">R$ 500</strong>
+              <a href="#contato" class="btn btn-roxo" id="usarSimulacao">Quero este site</a>
+            </div>
+          </div>
+
+          <div class="visor revelar">
+            <div class="abas" id="abas">
+              <button data-tela="mobile">📱 Celular</button>
+              <button data-tela="tablet">📲 Tablet</button>
+              <button data-tela="desktop" class="ativo">💻 Computador</button>
+            </div>
+            <div class="palco">
+              <div class="tela desktop" id="tela">
+                <div class="t-barra"><i></i><i></i><i></i></div>
+                <div class="t-topo"><b>SuaMarca</b><span>☰</span></div>
+                <div class="t-banner"><h4 id="tTitulo">Seu produto em destaque</h4><span id="tBotao">Saiba mais</span></div>
+                <div class="t-conteudo" id="tConteudo"></div>
+                <div class="t-whats" id="tWhats" hidden>💬</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao container" id="processo">
+      <div class="titulo revelar">
+        <h2>Como funciona</h2>
+        <p>Toque em uma etapa para ver os detalhes.</p>
+      </div>
+      <div class="etapas revelar" role="tablist">
+        <div class="linha"><i id="linha"></i></div>
+        <button class="etapa ativo" role="tab" aria-selected="true"><b>1</b>Conversa</button>
+        <button class="etapa" role="tab" aria-selected="false"><b>2</b>Design</button>
+        <button class="etapa" role="tab" aria-selected="false"><b>3</b>Código</button>
+        <button class="etapa" role="tab" aria-selected="false"><b>4</b>Publicação</button>
+      </div>
+      <div class="detalhe revelar" id="detalhe" aria-live="polite"></div>
+    </section>
+
+    <section class="secao container" id="planos">
+      <div class="titulo revelar">
+        <h2>Planos</h2>
+        <p>Valores iniciais. O preço final depende do projeto.</p>
+      </div>
+      <div class="planos">
+        <article class="plano revelar"><h3>Básico</h3><p class="preco">R$ 500</p><ul><li>1 página</li><li>Celular, tablet e computador</li><li>Formulário de contato</li></ul><a href="#contato" class="btn btn-borda escolher" data-plano="Básico">Escolher</a></article>
+        <article class="plano destaque revelar"><span class="etiqueta">Recomendado</span><h3>Profissional</h3><p class="preco">R$ 900</p><ul><li>Até 5 páginas</li><li>Animações</li><li>Botão de WhatsApp</li></ul><a href="#contato" class="btn btn-claro escolher" data-plano="Profissional">Escolher</a></article>
+        <article class="plano revelar"><h3>Loja</h3><p class="preco">R$ 1.500</p><ul><li>Catálogo de produtos</li><li>Carrinho de compras</li><li>Pedidos pelo WhatsApp</li></ul><a href="#contato" class="btn btn-borda escolher" data-plano="Loja">Escolher</a></article>
+      </div>
+    </section>
+
+    <section class="secao container estreito" id="duvidas">
+      <div class="titulo revelar"><h2>Dúvidas comuns</h2></div>
+      <details class="revelar"><summary>O site funciona no celular?</summary><p>Sim. O layout se adapta a celular, tablet e computador.</p></details>
+      <details class="revelar"><summary>Quanto tempo demora?</summary><p>Depende do tamanho do projeto. O prazo é combinado antes de começar.</p></details>
+      <details class="revelar"><summary>Domínio e hospedagem estão inclusos?</summary><p>São contratados à parte. Ajudamos você a escolher e configurar.</p></details>
+    </section>
+
+    <section class="secao faixa" id="contato">
+      <div class="container estreito">
+        <div class="titulo revelar">
+          <h2>Vamos criar seu site?</h2>
+          <p>Preencha e envie sua mensagem pelo WhatsApp.</p>
+        </div>
+        <form id="form" class="painel revelar">
+          <label>Seu nome<input name="nome" required autocomplete="name"></label>
+          <label>Tipo de projeto
+            <select name="tipo"><option>Landing page</option><option>Site de empresa</option><option>Loja virtual</option><option>Aplicativo</option><option>Programa de gestão</option><option>Manutenção</option></select>
+          </label>
+          <label>Mensagem<textarea name="msg" rows="4" required></textarea></label>
+          <button class="btn btn-roxo" type="submit">Enviar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer><p>© <span id="ano"></span> Roxo Web. Sites, aplicativos e programas de gestão.</p></footer>
+  <script src="comum.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

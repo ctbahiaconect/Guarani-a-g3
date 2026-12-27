@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Roxo Web | Programas de gestão</title>
+  <meta name="description" content="Programas de gestão para vendas, estoque e finanças.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="progresso" id="progresso"></div>
+
+  <header class="topo" id="topo">
+    <div class="container barra">
+        <a href="index.html" class="logo">
+        <img src="img/logo.png" alt="Roxo Web" class="logo-img">
+        </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="menu" class="menu">
+        <a href="index.html">Sites</a>
+        <a href="aplicativos.html">Aplicativos</a>
+        <a href="gestao.html" class="atual" aria-current="page">Gestão</a>
+        <a href="index.html#planos">Planos</a>
+        <a href="index.html#duvidas">Dúvidas</a>
+        <a href="index.html#contato" class="btn btn-claro">Pedir orçamento</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero pagina-hero">
+      <div class="bolha b1"></div><div class="bolha b2"></div>
+      <div class="container centro revelar">
+        <p class="selo">Programas de gestão</p><h1>Controle seu negócio em uma só tela</h1><p class="sub">Sistemas para vendas, estoque, clientes e caixa, feitos para o seu jeito de trabalhar.</p>
+        <a href="#demo" class="btn btn-claro">Testar o sistema</a>
+      </div>
+    </section>
+    <section class="secao container">
+      <div class="titulo revelar"><h2>Módulos disponíveis</h2></div>
+      <div class="cards">
+        <article class="card revelar"><span class="ico">🧾</span><h3>Vendas</h3><p>Registro de vendas e histórico do dia.</p></article>
+        <article class="card revelar"><span class="ico">📦</span><h3>Estoque</h3><p>Entrada, saída e aviso de produto acabando.</p></article>
+        <article class="card revelar"><span class="ico">👥</span><h3>Clientes</h3><p>Cadastro e histórico de compras.</p></article>
+        <article class="card revelar"><span class="ico">💰</span><h3>Financeiro</h3><p>Contas a pagar, a receber e fluxo de caixa.</p></article>
+      </div>
+    </section>
+    <section class="secao faixa" id="demo">
+      <div class="container">
+        <div class="titulo revelar"><h2>Sistema de demonstração</h2><p>Dados de exemplo. Registre uma venda e veja o painel mudar. Ao recarregar a página, tudo volta ao início.</p></div>
+        <div class="indicadores">
+          <div class="painel revelar"><small>Total vendido</small><strong id="kTotal"></strong></div>
+          <div class="painel revelar"><small>Itens vendidos</small><strong id="kItens"></strong></div>
+          <div class="painel revelar"><small>Estoque baixo</small><strong id="kBaixo"></strong></div>
+        </div>
+        <div class="gestao-grid">
+          <form class="painel revelar" id="venda">
+            <h3>Nova venda</h3>
+            <label>Produto<select name="produto"></select></label>
+            <label>Quantidade<input name="qtd" type="number" min="1" step="1" value="1" required></label>
+            <button class="btn btn-roxo">Registrar venda</button>
+            <p id="aviso" role="status"></p>
+          </form>
+          <div class="painel revelar"><h3>Vendas por produto (R$)</h3><div id="grafico" class="grafico"></div></div>
+        </div>
+        <div class="painel tabela revelar">
+          <h3>Estoque</h3>
+          <input id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+          <table><thead><tr><th>Produto</th><th>Preço</th><th>Estoque</th><th>Situação</th></tr></thead><tbody id="estoque"></tbody></table>
+        </div>
+      </div>
+    </section>
+    <section class="secao container">
+      <div class="chamada revelar"><h2>Quer um sistema para sua empresa?</h2><p>Conte o que você precisa e receba um orçamento.</p>
+      <a class="btn btn-claro" href="index.html?assunto=Programa%20de%20gestão#contato">Pedir orçamento</a></div>
+    </section>
+  </main>
+
+  <footer><p>© <span id="ano"></span> Roxo Web. Sites, aplicativos e programas de gestão.</p></footer>
+  <script src="comum.js"></script>
+  <script src="gestao.js"></script>
+</body>
+</html>

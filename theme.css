@@ -1,0 +1,1465 @@
+/* =========================================================
+   ROXO WEB — TEMA CENTRALIZADO
+   Para alterar cores, espaçamentos e tamanhos, comece por
+   "Cores e medidas" abaixo. Os componentes ficam separados
+   em seções para facilitar manutenção.
+   ========================================================= */
+
+
+/* =========================================================
+   1. CORES E MEDIDAS
+   ========================================================= */
+
+:root {
+  /* Cores principais */
+  --color-primary: #820ad1;
+  --color-primary-dark: #5b1e91;
+  --color-primary-light: #c08cff;
+  --color-success: #3ddc84;
+
+  /* Fundo e superfícies */
+  --color-background: #000000;
+  --color-surface: #141414;
+  --color-surface-soft: #1f1f1f;
+  --color-border: #2a2a2a;
+
+  /* Textos */
+  --color-text: #f5f5f5;
+  --color-text-muted: #a5a5a8;
+
+  /* Medidas */
+  --container-width: 1140px;
+  --container-padding: 20px;
+  --border-radius-small: 12px;
+  --border-radius-medium: 20px;
+  --border-radius-large: 40px;
+
+  /* Espaçamentos */
+  --space-small: 12px;
+  --space-medium: 24px;
+  --space-large: 80px;
+}
+
+
+/* =========================================================
+   2. RESET E CONFIGURAÇÕES GERAIS
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  overflow-x: hidden;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: "Manrope", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.btn-button-1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.btn-button-1 img {
+  width: 60px;
+  height: 50px;
+  object-fit: contain;
+  display: block;
+}
+:focus-visible {
+  outline: 3px solid var(--color-primary-light);
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.container {
+  width: min(var(--container-width), calc(100% - (var(--container-padding) * 2)));
+  margin-inline: auto;
+}
+
+.estreito {
+  max-width: 720px;
+}
+
+
+/* =========================================================
+   3. ELEMENTOS REUTILIZÁVEIS
+   ========================================================= */
+
+.progresso {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--color-primary-light);
+}
+
+.btn {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: var(--border-radius-large);
+  text-align: center;
+  font-weight: 700;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-claro {
+  background: #ffffff;
+  color: var(--color-primary);
+}
+
+.btn-roxo {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-roxo:hover {
+  background: #9a1ff0;
+}
+
+.btn-borda {
+  border: 2px solid rgba(255, 255, 255, 0.5);
+}
+
+
+/* =========================================================
+   4. CABEÇALHO E MENU
+   ========================================================= */
+
+.topo {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  background: var(--color-primary-dark);
+  transition: box-shadow 0.3s ease;
+}
+
+.topo.rolou {
+  box-shadow: 0 8px 30px rgba(130, 10, 209, 0.35);
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 70px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.logo-img,
+.avatar {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-weight: 500;
+}
+
+.menu a:not(.btn):hover {
+  color: var(--color-primary-light);
+}
+
+.menu a.atual:not(.btn) {
+  padding: 4px 14px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+}
+
+.menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+}
+
+.menu-btn span {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin: 5px auto;
+  background: #ffffff;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.menu-btn.aberto span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-btn.aberto span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-btn.aberto span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =========================================================
+   5. HERO
+   ========================================================= */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 60px 0 90px;
+  background: linear-gradient(
+    180deg,
+    var(--color-primary-dark),
+    #2a0a47 65%,
+    var(--color-background)
+  );
+}
+
+.bolha {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.55;
+  filter: blur(70px);
+  animation: flutuar 9s ease-in-out infinite;
+}
+
+.b1 {
+  top: -60px;
+  right: -60px;
+  width: 320px;
+  height: 320px;
+  background: var(--color-primary);
+}
+
+.b2 {
+  bottom: 0;
+  left: -80px;
+  width: 240px;
+  height: 240px;
+  background: #b43cf0;
+  animation-delay: -4s;
+}
+
+.hero-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.selo {
+  display: inline-block;
+  margin-bottom: 18px;
+  padding: 6px 16px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 0.85rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-weight: 800;
+}
+
+.digitando {
+  display: block;
+  min-height: 1.15em;
+  color: var(--color-primary-light);
+  white-space: nowrap;
+}
+
+.digitando::after {
+  content: "|";
+  animation: piscar 0.8s steps(1) infinite;
+}
+
+.sub {
+  max-width: 520px;
+  margin: 18px 0 28px;
+  color: #e3d5f2;
+  font-size: 1.1rem;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+
+/* =========================================================
+   6. ILUSTRAÇÃO DE CELULAR
+   ========================================================= */
+
+.celular {
+  justify-self: center;
+  width: min(290px, 100%);
+  overflow: hidden;
+  border: 8px solid #222222;
+  border-radius: 40px;
+  background: #000000;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6);
+}
+
+.cel-topo {
+  padding: 22px 18px;
+  background: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.cel-topo p {
+  margin-top: 12px;
+}
+
+.cel-corpo {
+  padding: 18px;
+}
+
+.cel-corpo small {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.barra-carga {
+  height: 6px;
+  margin: 12px 0 18px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--color-surface-soft);
+}
+
+.barra-carga i {
+  display: block;
+  height: 100%;
+  background: var(--color-primary);
+  animation: carregar 4s ease-in-out infinite;
+}
+
+.mini-atalhos {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.mini-atalhos span {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface-soft);
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+.mini-atalhos em {
+  font-size: 0.65rem;
+  font-style: normal;
+}
+
+.mini-card {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: var(--border-radius-small);
+  background: var(--color-surface-soft);
+  font-size: 0.82rem;
+}
+
+.mini-card b {
+  color: var(--color-primary-light);
+}
+
+
+/* =========================================================
+   7. SEÇÕES, CARDS E ÁREAS
+   ========================================================= */
+
+main {
+  animation: surgir 0.5s ease;
+}
+
+.secao {
+  padding-block: var(--space-large);
+}
+
+.titulo {
+  margin-bottom: 42px;
+  text-align: center;
+}
+
+.titulo p {
+  color: var(--color-text-muted);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  padding: 28px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-medium);
+  background: var(--color-surface);
+}
+
+.card:hover {
+  border-color: var(--color-primary);
+  background: #190b24;
+}
+
+.card .ico {
+  font-size: 2rem;
+}
+
+.card h3 {
+  margin: 14px 0 8px;
+}
+
+.card p {
+  color: var(--color-text-muted);
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.area {
+  padding: 30px 26px;
+  border: 1px solid #2c1744;
+  border-radius: var(--border-radius-medium);
+  background: linear-gradient(160deg, #3b0d63, var(--color-surface) 70%);
+}
+
+.area span {
+  font-size: 2.4rem;
+}
+
+.area p {
+  margin-bottom: 16px;
+  color: var(--color-text-muted);
+}
+
+.area b {
+  color: var(--color-primary-light);
+}
+
+.area:hover {
+  border-color: var(--color-primary-light);
+}
+
+.area.revelar:hover,
+.card.revelar:hover {
+  transform: translateY(-6px);
+}
+
+.atalhos {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  overflow-x: auto;
+  padding: 10px 0 20px;
+}
+
+.atalhos a {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 80px;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.atalhos span {
+  display: grid;
+  width: 72px;
+  height: 72px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface-soft);
+  font-size: 1.5rem;
+  transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.atalhos a:hover span {
+  transform: scale(1.1);
+  background: var(--color-primary);
+}
+
+
+/* =========================================================
+   8. SIMULADOR
+   ========================================================= */
+
+.faixa {
+  border-block: 1px solid #1c1c1c;
+  background: #0c0c0d;
+}
+
+.sim-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  align-items: start;
+  gap: 28px;
+}
+
+.painel,
+.visor {
+  min-width: 0;
+  padding: 26px;
+  border-radius: var(--border-radius-medium);
+  background: var(--color-surface);
+}
+
+.painel h3 {
+  margin: 20px 0 12px;
+  font-size: 1rem;
+}
+
+.painel h3:first-child {
+  margin-top: 0;
+}
+
+.chips,
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip,
+.abas button {
+  padding: 9px 16px;
+  border-radius: 30px;
+  background: var(--color-surface-soft);
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: background 0.25s ease;
+}
+
+.chip.ativo,
+.abas .ativo {
+  background: var(--color-primary);
+}
+
+.opcao {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #262626;
+  cursor: pointer;
+}
+
+.opcao small {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.opcao input {
+  position: absolute;
+  opacity: 0;
+}
+
+.opcao i {
+  position: relative;
+  flex: 0 0 46px;
+  height: 26px;
+  border-radius: 20px;
+  background: #3a3a3d;
+  transition: background 0.25s ease;
+}
+
+.opcao i::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: left 0.25s ease;
+}
+
+.opcao input:checked + i {
+  background: var(--color-primary);
+}
+
+.opcao input:checked + i::after {
+  left: 23px;
+}
+
+.opcao input:focus-visible + i {
+  outline: 3px solid var(--color-primary-light);
+}
+
+.cores {
+  display: flex;
+  gap: 14px;
+}
+
+.cores button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--c);
+  transition: transform 0.2s ease;
+}
+
+.cores .ativo {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 3px var(--color-surface), 0 0 0 5px #ffffff;
+}
+
+.total {
+  display: grid;
+  gap: 4px;
+  margin-top: 24px;
+}
+
+.total small {
+  color: var(--color-text-muted);
+}
+
+.total strong {
+  color: var(--color-success);
+  font-size: 2.2rem;
+}
+
+.abas {
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.palco {
+  display: flex;
+  min-height: 440px;
+  align-items: center;
+  justify-content: center;
+}
+
+.tela {
+  --marca: #820ad1;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border: 6px solid #2b2b2e;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #222222;
+  transition: width 0.6s ease, border-radius 0.6s ease;
+}
+
+.tela.tablet {
+  width: min(420px, 100%);
+  border-width: 12px;
+  border-radius: 28px;
+}
+
+.tela.mobile {
+  width: min(250px, 100%);
+  border-width: 8px;
+  border-radius: 34px;
+}
+
+.t-barra {
+  display: flex;
+  gap: 5px;
+  padding: 8px 12px;
+  background: #eeeeee;
+}
+
+.t-barra i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #bbbbbb;
+}
+
+.t-topo {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--marca);
+  color: #ffffff;
+}
+
+.t-banner {
+  padding: 28px 16px;
+  background: color-mix(in srgb, var(--marca) 12%, #ffffff);
+  text-align: center;
+}
+
+.t-banner h4 {
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+.t-banner span {
+  display: inline-block;
+  padding: 6px 18px;
+  border-radius: 20px;
+  background: var(--marca);
+  color: #ffffff;
+  font-size: 0.8rem;
+}
+
+.t-conteudo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding: 14px;
+}
+
+.mobile .t-conteudo {
+  grid-template-columns: 1fr 1fr;
+}
+
+.bloco {
+  padding: 8px;
+  border-radius: 10px;
+  background: #f0f0f3;
+  font-size: 0.72rem;
+  text-align: center;
+  animation: surgir 0.45s both;
+}
+
+.bloco div {
+  display: grid;
+  height: 52px;
+  margin-bottom: 6px;
+  place-items: center;
+  border-radius: 7px;
+  background: color-mix(in srgb, var(--marca) 30%, #ffffff);
+  font-size: 1.3rem;
+}
+
+.bloco.largo {
+  grid-column: 1 / -1;
+}
+
+.t-whats {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 50%;
+  background: #25d366;
+  animation: pulsar 1.6s infinite;
+}
+
+
+/* =========================================================
+   9. PROCESSO E PLANOS
+   ========================================================= */
+
+.etapas {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.linha {
+  position: absolute;
+  top: 25px;
+  right: 12.5%;
+  left: 12.5%;
+  height: 4px;
+  background: var(--color-surface-soft);
+}
+
+.linha i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--color-primary);
+  transition: width 0.5s ease;
+}
+
+.etapa {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.etapa b {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-surface-soft);
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.etapa.feito b {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.etapa.ativo {
+  color: #ffffff;
+}
+
+.etapa.ativo b {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 7px rgba(130, 10, 209, 0.3);
+}
+
+.detalhe {
+  min-height: 140px;
+  margin-top: 32px;
+  padding: 28px;
+  border-radius: var(--border-radius-medium);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.detalhe > div {
+  animation: surgir 0.45s both;
+}
+
+.detalhe p {
+  color: var(--color-text-muted);
+}
+
+.planos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: stretch;
+  gap: 20px;
+}
+
+.plano {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 26px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-medium);
+  background: var(--color-surface);
+}
+
+.plano.destaque {
+  border-color: var(--color-primary-light);
+  background: linear-gradient(160deg, var(--color-primary), #3d0a66);
+}
+
+.etiqueta {
+  position: absolute;
+  top: -13px;
+  left: 26px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: var(--color-primary);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.preco {
+  margin: 6px 0 14px;
+  font-size: 2.3rem;
+  font-weight: 800;
+}
+
+.plano ul {
+  flex: 1;
+  margin-bottom: 24px;
+  list-style: none;
+}
+
+.plano li {
+  padding: 7px 0;
+}
+
+.plano li::before {
+  content: "✓ ";
+  color: var(--color-success);
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   10. FORMULÁRIO E FAQ
+   ========================================================= */
+
+details {
+  margin-bottom: 12px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+details p {
+  margin-top: 10px;
+  color: var(--color-text-muted);
+  animation: surgir 0.35s ease;
+}
+
+form {
+  display: grid;
+  gap: 16px;
+}
+
+form label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+input:not([type="checkbox"]),
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #333333;
+  border-radius: var(--border-radius-small);
+  background: var(--color-surface-soft);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+textarea {
+  resize: vertical;
+}
+
+footer {
+  padding: 30px 20px;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+
+/* =========================================================
+   11. ANIMAÇÕES DE ENTRADA
+   ========================================================= */
+
+.js .revelar {
+  opacity: 0;
+  translate: 0 30px;
+  transition:
+    opacity 0.6s ease,
+    translate 0.6s ease,
+    transform 0.2s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease;
+}
+
+.js .revelar.visivel {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@keyframes flutuar {
+  50% { transform: translate(-30px, 40px) scale(1.1); }
+}
+
+@keyframes piscar {
+  50% { opacity: 0; }
+}
+
+@keyframes carregar {
+  0% { width: 8%; }
+  70%, 100% { width: 100%; }
+}
+
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pulsar {
+  0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+  100% { box-shadow: 0 0 0 14px rgba(37, 211, 102, 0); }
+}
+
+
+/* =========================================================
+   12. PÁGINAS DE APLICATIVOS E GESTÃO
+   ========================================================= */
+
+.pagina-hero {
+  padding: 80px 0;
+}
+
+.centro {
+  position: relative;
+  text-align: center;
+}
+
+.centro .sub {
+  margin-inline: auto;
+}
+
+.chamada {
+  padding: 50px 24px;
+  border-radius: 28px;
+  background: linear-gradient(135deg, var(--color-primary), #3d0a66);
+  text-align: center;
+}
+
+.chamada p {
+  margin: 6px 0 22px;
+}
+
+.demo-app {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 70px;
+}
+
+.passos {
+  display: grid;
+  gap: 22px;
+  list-style: none;
+}
+
+.passos li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-weight: 700;
+}
+
+.passos b {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.app {
+  width: min(320px, 100%);
+  background: #000000;
+}
+
+.app .cel-topo {
+  text-align: center;
+}
+
+.app-tela {
+  height: 390px;
+  overflow-y: auto;
+  padding: 14px;
+}
+
+.app-tela > * {
+  animation: surgir 0.3s ease;
+}
+
+.app-tela .btn {
+  width: 100%;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--color-surface-soft);
+}
+
+.item > span {
+  font-size: 1.6rem;
+}
+
+.item p {
+  flex: 1;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.item small {
+  display: block;
+  color: var(--color-text-muted);
+}
+
+.item button {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  font-size: 1.3rem;
+}
+
+.app-total {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+}
+
+.vazio {
+  padding-top: 120px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 4px;
+  color: #777777;
+}
+
+.status i {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #333333;
+}
+
+.status.feito {
+  color: #ffffff;
+}
+
+.status.feito i {
+  background: var(--color-success);
+}
+
+.app-abas {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #222222;
+}
+
+.app-abas button {
+  display: grid;
+  padding: 10px 2px;
+  color: var(--color-text-muted);
+}
+
+.app-abas .ativo {
+  background: #190b24;
+  color: var(--color-primary-light);
+}
+
+.app-abas em {
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-style: normal;
+}
+
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.indicadores small {
+  color: var(--color-text-muted);
+}
+
+.indicadores strong {
+  display: block;
+  color: var(--color-primary-light);
+  font-size: 1.9rem;
+}
+
+.gestao-grid {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+#venda {
+  align-content: start;
+}
+
+#aviso {
+  min-height: 1.6em;
+  color: var(--color-primary-light);
+  font-size: 0.9rem;
+}
+
+.grafico {
+  display: flex;
+  height: 270px;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.coluna {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.coluna div {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  max-width: 60px;
+  align-items: flex-end;
+}
+
+.coluna i {
+  width: 100%;
+  height: 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--color-primary);
+  transition: height 0.7s ease;
+}
+
+.tabela {
+  overflow-x: auto;
+}
+
+.tabela input {
+  margin: 12px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #2a2a2a;
+  text-align: left;
+}
+
+th {
+  color: var(--color-text-muted);
+}
+
+.tag {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.tag.ok {
+  background: #10351f;
+  color: var(--color-success);
+}
+
+.tag.baixo {
+  background: #3d2f05;
+  color: #ffd166;
+}
+
+.tag.zero {
+  background: #3d0d12;
+  color: #ff7b88;
+}
+
+
+/* =========================================================
+   13. RESPONSIVIDADE
+   ========================================================= */
+
+@media (max-width: 980px) {
+  .menu-btn {
+    display: block;
+  }
+
+  .menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    padding: 20px;
+    background: var(--color-primary-dark);
+    box-shadow: 0 20px 30px rgba(0, 0, 0, 0.5);
+  }
+
+  .menu.aberto {
+    display: flex;
+    animation: surgir 0.3s ease;
+  }
+
+  .menu a.atual:not(.btn) {
+    display: inline-block;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .sim-grid,
+  .gestao-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    --container-padding: 14px;
+  }
+
+  .hero {
+    padding-top: 36px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .sub {
+    margin-inline: auto;
+  }
+
+  .acoes {
+    justify-content: center;
+  }
+
+  .atalhos {
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .cards,
+  .planos,
+  .areas,
+  .indicadores {
+    grid-template-columns: 1fr;
+  }
+
+  .secao {
+    padding-block: 60px;
+  }
+
+  .painel,
+  .visor {
+    padding: 18px;
+  }
+
+  .demo-app {
+    gap: 30px;
+  }
+
+  th,
+  td {
+    padding: 10px 4px;
+    font-size: 0.82rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .revelar {
+    opacity: 1;
+    translate: none;
+  }
+}
